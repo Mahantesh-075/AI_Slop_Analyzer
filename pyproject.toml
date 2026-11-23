@@ -1,0 +1,15 @@
+[project]
+name = "ai-slop-analyzer"
+version = "1.0.0"
+description = "Passive AI Slop and Risk Analyzer"
+readme = "README.md"
+requires-python = ">=3.12"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+
+[tool.coverage.run]
+source = ["engine", "api", "db", "rules", "fix_templates"]
+omit = ["tests/*"]

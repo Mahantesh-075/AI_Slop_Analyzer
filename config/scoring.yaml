@@ -1,0 +1,83 @@
+# AI Slop Analyzer - Scoring Configuration
+# Traceable to PRD Section 8
+
+# Severity point allocations
+severity_points:
+  critical: 15
+  high: 8
+  medium: 4
+  low: 1
+
+# Category weights (must sum to 1.0) and maximum point ceilings for normalization
+# Sub-score per category = min(100, (sum of triggered severity points / max_points) * 100)
+# Overall score = sum(category_sub_score * category_weight)
+categories:
+  security:
+    name: "Security"
+    weight: 0.25
+    max_points: 60
+    description: "Exposed secrets, insecure endpoints, missing security headers, missing auth/role checks, and known CVEs"
+  reliability:
+    name: "Reliability and Crash Risk"
+    weight: 0.20
+    max_points: 50
+    description: "Database connection management, error boundaries, unhandled promises, and crash hazards"
+  cost_abuse:
+    name: "Cost and Abuse Exposure"
+    weight: 0.10
+    max_points: 30
+    description: "Unbounded AI loops, missing rate limits on SMS/email, and unbounded uploads"
+  legal:
+    name: "Legal and Store Readiness"
+    weight: 0.10
+    max_points: 40
+    description: "Missing policies (privacy, ToS, cookie banner), dark patterns, fake claims, and data retention"
+  ui:
+    name: "UI and Visual Slop"
+    weight: 0.10
+    max_points: 40
+    description: "Generic gradients, unanchored emoji nav, low contrast, missing alt tags, and centered-everything layouts"
+  copy:
+    name: "Copy and Writing Slop"
+    weight: 0.10
+    max_points: 40
+    description: "AI-favored buzzwords ('delve', 'tapestry'), burstiness issues, chatbot leftovers, and placeholder text"
+  code:
+    name: "Code and Hallucination Signals"
+    weight: 0.10
+    max_points: 40
+    description: "Unresolved imports, deprecated APIs, empty catches, excessive console logs, and non-existent packages"
+  waste:
+    name: "Waste and Bloat"
+    weight: 0.025
+    max_points: 25
+    description: "Unused dependencies, duplicate packages, stray files, and dead routes"
+  hygiene:
+    name: "Repo Hygiene"
+    weight: 0.025
+    max_points: 25
+    description: "Missing README/LICENSE/.gitignore, secrets in git history, and missing test/CI workflows"
+
+# Score Bands defined in PRD Section 8.2
+bands:
+  - min: 0
+    max: 24
+    name: "Clean"
+    meaning: "Mostly human-crafted and production-ready."
+  - min: 25
+    max: 49
+    name: "Light slop"
+    meaning: "Some generated patterns, fixable in a day."
+  - min: 50
+    max: 74
+    name: "Heavy slop"
+    meaning: "Multiple risks, not ready for real users."
+  - min: 75
+    max: 100
+    name: "Pure slop"
+    meaning: "Demo-grade; do not launch without a rewrite of key parts."
+
+# Confidence thresholds based on % of target reachable/analyzed
+confidence:
+  high_threshold: 0.80   # >= 80% analyzed
+  medium_threshold: 0.50 # 50% - 79% analyzed

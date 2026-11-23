@@ -1,0 +1,149 @@
+# "My Vibe Coded App Doesn't Want to Be in Trouble"
+# Comprehensive 36-Point Compliance & Best Practice Checklist
+# Derived from real-world vibe-coding legal, UX, security, and architecture risks
+
+checklist_items:
+  - id: 1
+    category: "Legal"
+    title: "Add a Privacy Policy"
+    description: "Provide a clear, accessible privacy policy detailing collected data, purpose, and user rights."
+  - id: 2
+    category: "Legal"
+    title: "Add Terms of Service"
+    description: "Establish binding terms of service defining user agreements, liabilities, and acceptable use."
+  - id: 3
+    category: "Legal"
+    title: "Add a Cookie Banner"
+    description: "Implement a compliant cookie consent banner with explicit opt-in for tracking cookies."
+  - id: 4
+    category: "Legal"
+    title: "Add Unsubscribe Option to Marketing Emails"
+    description: "Include a one-click unsubscribe link in all promotional and transactional communications (CAN-SPAM/GDPR)."
+  - id: 5
+    category: "Legal"
+    title: "Set Data Retention Limits"
+    description: "Define and automate data retention schedules; delete inactive logs and telemetry."
+  - id: 6
+    category: "UI"
+    title: "Fix Colour Contrast"
+    description: "Ensure all text meets WCAG AA contrast ratio standards (4.5:1 for normal text, 3:1 for large text)."
+  - id: 7
+    category: "UI"
+    title: "Remove Fake Countdown Timers"
+    description: "Eliminate artificial urgency timers that reset upon reload (dark pattern FTC violations)."
+  - id: 8
+    category: "UI"
+    title: "Add Alt Text"
+    description: "Provide meaningful alt attributes on all informational images; use alt='' for purely decorative images."
+  - id: 9
+    category: "UI"
+    title: "Enable Keyboard Navigation"
+    description: "Ensure full accessibility: visible focus rings, logical tab order, and accessible modals/drawers."
+  - id: 10
+    category: "Legal"
+    title: "Don't Use Customer Logos Without Permission"
+    description: "Remove social proof logos unless explicit contractual authorization or endorsement exists."
+  - id: 11
+    category: "Legal"
+    title: "Verify Image, Font, and Code Licenses"
+    description: "Audit commercial licenses for web fonts, stock imagery, icons, and open-source packages."
+  - id: 12
+    category: "Legal"
+    title: "Enable Data Access and Deletion Requests"
+    description: "Implement user self-service data export and deletion (GDPR/CCPA 'Right to be Forgotten')."
+  - id: 13
+    category: "UI"
+    title: "Remove Dark Patterns"
+    description: "Eliminate pre-checked add-on boxes, hidden subscription checkboxes, and deceptive flows."
+  - id: 14
+    category: "Legal"
+    title: "Label AI Generated Content"
+    description: "Disclose AI-generated assets, text, or capabilities to comply with evolving global AI transparency laws."
+  - id: 15
+    category: "Legal"
+    title: "Add Checkbox to Accept Privacy Policy & Terms of Service"
+    description: "Require explicit affirmative action during sign-up to accept legal terms; do not use passive browse-wrap."
+  - id: 16
+    category: "Legal"
+    title: "Add a Refund Policy"
+    description: "State clear, unambiguous refund and cancellation policies prior to payment collection."
+  - id: 17
+    category: "Legal"
+    title: "Make Subscriptions Easy to Cancel"
+    description: "Ensure subscription cancellation is as frictionless as sign-up (FTC 'Click to Cancel' rule)."
+  - id: 18
+    category: "Security"
+    title: "Stop Collecting Unnecessary Data"
+    description: "Practice data minimization: collect only the data strictly necessary for application functionality."
+  - id: 19
+    category: "Copy"
+    title: "Remove Fake Reviews"
+    description: "Purge invented customer quotes, stock photo testimonials, and fabricated 5-star ratings."
+  - id: 20
+    category: "Copy"
+    title: "Remove Unsupported Claims"
+    description: "Replace unsubstantiated superlatives ('#1 fastest AI in the world', 'trusted by 10M') with verifiable facts."
+  - id: 21
+    category: "Legal"
+    title: "Obtain Parental Consent for Children's Data"
+    description: "Enforce age-gating and verified parental consent if services target or collect data from minors (COPPA)."
+  - id: 22
+    category: "Legal"
+    title: "Record Acceptance of Terms"
+    description: "Persist timestamp, IP address, user identifier, and term version when agreements are accepted."
+  - id: 23
+    category: "Legal"
+    title: "Check Open Source License Obligations"
+    description: "Comply with AGPL, GPL, MIT notice requirements and avoid viral license contamination."
+  - id: 24
+    category: "Legal"
+    title: "Add Separate Marketing Consent"
+    description: "Separate product operational consent from optional promotional newsletter/marketing opt-ins."
+  - id: 25
+    category: "Legal"
+    title: "Remove False SOC 2 / Compliance Claims"
+    description: "Do not claim 'SOC 2 Type II Certified' or 'HIPAA Compliant' unless an independent audit has been completed."
+  - id: 26
+    category: "Legal"
+    title: "Check DMCA Registration Requirements"
+    description: "Register a designated DMCA agent with the Copyright Office if users can upload user-generated content."
+  - id: 27
+    category: "Legal"
+    title: "Prevent Unauthorized AI Training on User Data"
+    description: "Ensure vendor API zero-data-retention (ZDR) agreements and prohibit training models on customer confidential data."
+  - id: 28
+    category: "Legal"
+    title: "Disclose Auto-Renewals"
+    description: "Clearly disclose recurring billing terms, renewal frequency, and upcoming charge notification periods."
+  - id: 29
+    category: "Security"
+    title: "Audit Third-Party SDKs, Analytics, and Trackers"
+    description: "Inventory all client-side script tags and third-party trackers to prevent secret exfiltration."
+  - id: 30
+    category: "Legal"
+    title: "Setup Data Processing Agreements (DPAs)"
+    description: "Execute standard DPAs with all cloud infrastructure, payment, and analytics vendors."
+  - id: 31
+    category: "Legal"
+    title: "Block Trackers Until Users Consent"
+    description: "Ensure analytics and marketing tracking scripts do not load or execute prior to affirmative cookie consent."
+  - id: 32
+    category: "Legal"
+    title: "Publish Subprocessor List"
+    description: "Maintain a public, up-to-date directory of external data subprocessors and notification mechanisms."
+  - id: 33
+    category: "Reliability"
+    title: "State Realistic Uptime Commitments"
+    description: "Avoid promising '99.999% uptime' unless supported by multi-region redundancy and verified SLAs."
+  - id: 34
+    category: "Legal"
+    title: "Remove Hidden Fees"
+    description: "Provide upfront total pricing without surprise processing fees or mandatory add-on costs at checkout."
+  - id: 35
+    category: "Legal"
+    title: "Add Business Contact Details"
+    description: "Display registered business entity name, legal address, contact email, and support channels."
+  - id: 36
+    category: "Hygiene"
+    title: "Zero Defect Discipline"
+    description: "Conduct systematic verification: build, type check, lint, unit tests, and secret audits before shipping."

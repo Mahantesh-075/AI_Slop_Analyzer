@@ -1,0 +1,10 @@
+# Multi-stage Dockerfile for Next.js Web Frontend
+FROM node:20-alpine AS base
+
+WORKDIR /app
+COPY web/package*.json ./
+RUN npm install --omit=dev || true
+
+COPY web/ .
+EXPOSE 3000
+CMD ["npm", "run", "start"]
