@@ -140,6 +140,12 @@
 - *Project adheres to baseline styling and hygiene patterns.*
 {% endif %}
 
+### Senior Prompting & Development Habits
+1. **Scope One Feature at a Time:** Decompose complex requests into single-purpose components or endpoints rather than asking AI to build whole systems at once.
+2. **Require Tests Before Implementation:** Prompt with test-first instructions: "Write the failing tests first with boundary cases, then implement minimal passing logic."
+3. **Audit All Diffs Line-by-Line:** Review git diffs before committing. Never accept generated code with unvetted packages or empty catch blocks.
+4. **Maintain Explicit Project Rules (`AGENTS.md` / `CLAUDE.md`):** Keep architectural guardrails, allowed libraries, and banned anti-patterns in version-controlled instruction files.
+
 ---
 
 ## 9. Pre-Launch Checklist (36-Point Vibe-Coding Survival Guide)

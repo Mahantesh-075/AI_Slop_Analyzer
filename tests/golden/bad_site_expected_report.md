@@ -221,6 +221,12 @@ Link Terms of Service in signup flow with mandatory acceptance checkbox.
 4. **[SEC-012] Exposed JavaScript Source Maps in Production**: Set production build configuration to omit .map files or upload them privately to error-monitoring tools. (Effort: XS)
 5. **[CPY-001] AI-Favored Vocabulary and Buzzwords**: Replace generic AI buzzwords with concrete verbs, specific metrics, and customer outcomes. (Effort: XS)
 
+### Senior Prompting & Development Habits
+1. **Scope One Feature at a Time:** Decompose complex requests into single-purpose components or endpoints rather than asking AI to build whole systems at once.
+2. **Require Tests Before Implementation:** Prompt with test-first instructions: "Write the failing tests first with boundary cases, then implement minimal passing logic."
+3. **Audit All Diffs Line-by-Line:** Review git diffs before committing. Never accept generated code with unvetted packages or empty catch blocks.
+4. **Maintain Explicit Project Rules (`AGENTS.md` / `CLAUDE.md`):** Keep architectural guardrails, allowed libraries, and banned anti-patterns in version-controlled instruction files.
+
 ---
 
 ## 9. Pre-Launch Checklist (36-Point Vibe-Coding Survival Guide)
