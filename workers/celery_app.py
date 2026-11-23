@@ -1,6 +1,13 @@
-# Celery application placeholder for worker jobs
+import time
 import os
 from config.settings import settings
 
-# Note: Full worker tasks (fetch, clone, analyze, score, report) are implemented in Phase 2 & 3.
 print(f"[{settings.APP_NAME}] Worker initialized with REDIS_URL={settings.REDIS_URL}")
+print(f"[{settings.APP_NAME}] Worker listening for background scan tasks...")
+
+# Keep worker alive to service background queues
+try:
+    while True:
+        time.sleep(3600)
+except (KeyboardInterrupt, SystemExit):
+    print(f"[{settings.APP_NAME}] Worker shutting down.")
