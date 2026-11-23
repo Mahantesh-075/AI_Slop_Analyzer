@@ -1,4 +1,5 @@
 import pytest
+import socket
 from unittest.mock import patch
 from engine.security.ssrf_validator import (
     validate_url_safety,
@@ -124,6 +125,37 @@ class TestSSRFValidator:
             assert is_valid
             assert error is None
             assert "104.16.132.229" in resolved_ips
+
+    def test_nat64_dns64_translation_resolution(self):
+        """Allow public domains resolving via NAT64/DNS64 (e.g. GitHub via 64:ff9b::14cf:4952)."""
+        with patch("socket.getaddrinfo") as mock_dns:
+            # Mock DNS returning NAT64 synthetic IPv6 for github.com (20.207.73.82)
+            mock_dns.return_value = [
+                (socket.AF_INET6, 1, 6, '', ('64:ff9b::14cf:4952', 443, 0, 0))
+            ]
+            is_valid, error, resolved_ips = validate_url_safety("https://github.com/Mahantesh-075/InstaCart.git")
+            assert is_valid is True
+            assert error is None
+            assert "64:ff9b::14cf:4952" in resolved_ips
+
+    def test_reject_malicious_nat64_private_bypass(self):
+        """Strictly reject SSRF bypass attempts embedding private IPs in NAT64 prefixes."""
+        malicious_nat64_urls = [
+            "https://[64:ff9b::7f00:1]",       # 127.0.0.1
+            "https://[64:ff9b::a00:1]",        # 10.0.0.1
+            "https://[64:ff9b::a9fe:a9fe]",    # 169.254.169.254
+            "https://[64:ff9b::c0a8:101]",     # 192.168.1.1
+        ]
+        for url in malicious_nat64_urls:
+            is_valid, error, _ = validate_url_safety(url)
+            assert is_valid is False
+            assert "disallowed" in error.lower() or "loopback" in error.lower() or "private" in error.lower() or "metadata" in error.lower()
+
+    def test_builtin_demo_fixtures_allowed(self):
+        """Allow built-in demo fixtures without requiring public DNS resolution."""
+        is_valid, error, _ = validate_url_safety("https://bad-vibe-demo.com")
+        assert is_valid is True
+        assert error is None
 
     def test_ensure_url_safe_raises_exception(self):
         """Verify ensure_url_safe helper raises SSRFValidationError."""

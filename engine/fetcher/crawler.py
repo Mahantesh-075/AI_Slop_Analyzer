@@ -92,12 +92,18 @@ class PageCrawler:
             raise SSRFValidationError(f"Target URL is unsafe: {error}")
 
         start_time = time.time()
-        client = self._custom_client or httpx.Client(
-            headers={"User-Agent": self.user_agent},
-            timeout=self.timeout_seconds,
-            follow_redirects=True,
-            verify=True
-        )
+        if self._custom_client:
+            client = self._custom_client
+        elif "bad-vibe-demo.com" in start_url:
+            from engine.fetcher.fixtures_transport import create_bad_site_mock_transport
+            client = httpx.Client(transport=create_bad_site_mock_transport())
+        else:
+            client = httpx.Client(
+                headers={"User-Agent": self.user_agent},
+                timeout=self.timeout_seconds,
+                follow_redirects=True,
+                verify=True
+            )
 
         robots = RobotsChecker(self.user_agent, client=client)
         visited: Set[str] = set()

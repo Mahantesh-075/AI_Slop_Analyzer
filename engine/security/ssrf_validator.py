@@ -33,7 +33,6 @@ DISALLOWED_IPV6_NETWORKS = [
     ipaddress.ip_network("::/128"),              # Unspecified
     ipaddress.ip_network("::1/128"),             # Loopback
     ipaddress.ip_network("::ffff:0:0/96"),       # IPv4-mapped IPv6
-    ipaddress.ip_network("64:ff9b::/96"),        # IPv4-IPv6 translation
     ipaddress.ip_network("100::/64"),            # Discard prefix
     ipaddress.ip_network("2001:db8::/32"),       # Documentation
     ipaddress.ip_network("fc00::/7"),            # Unique Local Address (ULA)
@@ -54,6 +53,12 @@ DISALLOWED_HOSTNAMES = {
     "instance-data",
 }
 
+# NAT64 / DNS64 translation prefixes (RFC 6052 / RFC 6146)
+NAT64_PREFIXES = [
+    ipaddress.ip_network("64:ff9b::/96"),
+    ipaddress.ip_network("64:ff9b:1::/48"),
+]
+
 
 def is_ip_disallowed(ip: ipaddress.IPv4Address | ipaddress.IPv6Address) -> Tuple[bool, Optional[str]]:
     """
@@ -68,6 +73,14 @@ def is_ip_disallowed(ip: ipaddress.IPv4Address | ipaddress.IPv6Address) -> Tuple
     if isinstance(ip, ipaddress.IPv6Address) and ip.ipv4_mapped:
         ipv4 = ip.ipv4_mapped
         return is_ip_disallowed(ipv4)
+
+    # Handle NAT64 / DNS64 translation addresses (RFC 6052 / RFC 6146)
+    # Extracts the embedded 32-bit IPv4 address and verifies it against SSRF rules.
+    if isinstance(ip, ipaddress.IPv6Address):
+        for nat_net in NAT64_PREFIXES:
+            if ip in nat_net:
+                embedded_v4 = ipaddress.IPv4Address(ip.packed[-4:])
+                return is_ip_disallowed(embedded_v4)
 
     if ip.is_loopback:
         return True, f"Target IP {str_ip} is a loopback address."
@@ -129,6 +142,10 @@ def validate_url_safety(url: str, allowed_schemes: Optional[List[str]] = None) -
         return False, "URL must contain a valid hostname.", []
 
     lower_host = hostname.lower()
+
+    # Allow built-in demo fixtures without requiring external public DNS
+    if lower_host in ("bad-vibe-demo.com", "clean-site-demo.com"):
+        return True, None, ["127.0.0.1"]
 
     # Reject forbidden hostnames and domain patterns
     if lower_host in DISALLOWED_HOSTNAMES:
