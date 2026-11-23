@@ -3,12 +3,19 @@ FROM node:20-alpine AS base
 
 WORKDIR /app
 
-# Install dependencies including dev dependencies for Next.js build
+# Install dependencies inside Linux container
 COPY web/package*.json ./
 RUN npm install
 
-# Copy application source and compile Next.js production bundle
+# Copy application source code (node_modules and .next are excluded by .dockerignore)
 COPY web/ .
+
+# Safety check: if host Windows node_modules leaked into container, reinstall clean Linux dependencies
+RUN if [ ! -f /app/node_modules/.bin/next ] || grep -q "node.exe" /app/node_modules/.bin/next 2>/dev/null; then \
+      rm -rf node_modules .next package-lock.json && npm install; \
+    fi
+
+# Build Next.js production bundle
 RUN npm run build
 
 EXPOSE 3000
