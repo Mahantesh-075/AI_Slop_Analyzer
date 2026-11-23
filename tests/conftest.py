@@ -7,6 +7,12 @@ from sqlalchemy.pool import StaticPool
 from db.base import Base
 from db.session import get_db
 from api.main import app
+from config.settings import settings
+from fixtures.setup_fixtures import setup_bad_repo
+
+# Ensure bad_repo fixture exists for tests
+if not (settings.BASE_DIR / "fixtures" / "bad_repo" / ".git").exists():
+    setup_bad_repo()
 
 # In-memory SQLite database for isolated test execution
 TEST_DATABASE_URL = "sqlite:///:memory:"

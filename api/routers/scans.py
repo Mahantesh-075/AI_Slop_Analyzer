@@ -32,31 +32,33 @@ def execute_scan(scan_id: str, target: str, target_type: str, db: Session):
 
         if target_type == "url":
             score_result, findings, report_md, pages_count = scan_engine.scan_url(target)
+        else:
+            score_result, findings, report_md, pages_count = scan_engine.scan_repo(target)
 
-            scan.score = score_result.overall_score
-            scan.band = score_result.band
-            scan.confidence = score_result.confidence
-            scan.pages_analyzed = pages_count
-            scan.total_pages = pages_count
-            scan.status = "done"
-            scan.completed_at = datetime.now()
+        scan.score = score_result.overall_score
+        scan.band = score_result.band
+        scan.confidence = score_result.confidence
+        scan.pages_analyzed = pages_count
+        scan.total_pages = pages_count
+        scan.status = "done"
+        scan.completed_at = datetime.now()
 
-            # Persist findings
-            for f in findings:
-                db_finding = Finding(
-                    scan_id=scan.id,
-                    rule_id=f.rule_id,
-                    category=f.category,
-                    severity=f.severity,
-                    location=f.location,
-                    evidence=f.evidence,
-                    fix_template_id=f.fix_template_id,
-                    why_it_matters=f.why_it_matters,
-                    suggested_fix=f.suggested_fix
-                )
-                db.add(db_finding)
+        # Persist findings
+        for f in findings:
+            db_finding = Finding(
+                scan_id=scan.id,
+                rule_id=f.rule_id,
+                category=f.category,
+                severity=f.severity,
+                location=f.location,
+                evidence=f.evidence,
+                fix_template_id=f.fix_template_id,
+                why_it_matters=f.why_it_matters,
+                suggested_fix=f.suggested_fix
+            )
+            db.add(db_finding)
 
-            db.commit()
+        db.commit()
     except Exception as e:
         scan = db.execute(select(Scan).where(Scan.id == scan_id)).scalar_one_or_none()
         if scan:
@@ -92,13 +94,14 @@ def create_scan(
             detail="Consent required: You must confirm ownership or authorized permission to scan this target."
         )
 
-    # Perform SSRF check
-    is_safe, error_reason, resolved_ips = validate_url_safety(payload.target)
-    if not is_safe:
-        raise HTTPException(
-            status_code=status.HTTP_400_BAD_REQUEST,
-            detail=f"Safety validation failed: {error_reason}"
-        )
+    # Perform SSRF check if target is a network URL
+    if payload.target.startswith("https://"):
+        is_safe, error_reason, resolved_ips = validate_url_safety(payload.target)
+        if not is_safe:
+            raise HTTPException(
+                status_code=status.HTTP_400_BAD_REQUEST,
+                detail=f"Safety validation failed: {error_reason}"
+            )
 
     scan = Scan(
         target=payload.target,

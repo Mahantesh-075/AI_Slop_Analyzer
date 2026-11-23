@@ -28,7 +28,8 @@ class ReportGenerator:
         score_result: ScoreResult,
         findings: List[EvaluatedFinding],
         pages_analyzed: int,
-        total_pages: int
+        total_pages: int,
+        tool_statuses: Optional[Dict[str, str]] = None
     ) -> str:
         template = self.env.get_template("report.md.j2")
         checklist = load_vibe_checklist(settings.CONFIG_DIR / "vibe_checklist.yaml")
@@ -64,6 +65,7 @@ class ReportGenerator:
             plan_today=plan_today,
             plan_this_week=plan_this_week,
             plan_polish=plan_polish,
-            checklist=checklist
+            checklist=checklist,
+            tool_statuses=tool_statuses or {}
         )
         return rendered

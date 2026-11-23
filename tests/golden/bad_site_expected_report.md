@@ -251,7 +251,9 @@ For developers and vibe-coders looking to replace generic AI components with sta
 ## 11. Methodology, Limits & Dispute Process
 
 - **Passive Analysis:** All checks were conducted passively through static inspection, headers, and client bundle parsing without exploit payloads or state mutations.
-- **Scope & Limitations:** Scan analyzed 1 pages. Client-side authentication barriers and deep SPA states were not traversed.
+- **External Security Tools:**
+  - Subprocess security tools: passive mode
+- **Scope & Limitations:** Scan analyzed 1 pages/files. Client-side authentication barriers and deep SPA states were not traversed.
 - **Disputing a Finding:** If a finding is a false positive (such as a public client key misidentified as a private secret), submit a dispute via:
   ```http
   POST /api/findings/{finding_id}/dispute

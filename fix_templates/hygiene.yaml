@@ -1,0 +1,79 @@
+# Repo Hygiene Fix Templates
+# Traceable to PRD Section 7.9 and 10
+
+templates:
+  - id: "FIX-HYG-README"
+    title: "Add Project README Documentation"
+    what: "Create a README.md documenting project purpose, quick start steps, environment variables, and architecture."
+    why: "Essential for onboarding, open-source adoption, and clean handoffs."
+    example: |
+      # My Project
+      ## Quick Start
+      1. Clone repo
+      2. Run `npm install`
+      3. Start dev server `npm run dev`
+    effort: "XS"
+
+  - id: "FIX-HYG-LICENSE"
+    title: "Add Open-Source or Proprietary License"
+    what: "Add an explicit LICENSE file (e.g. MIT, Apache 2.0, or All Rights Reserved)."
+    why: "Without a license, legal default copyright prevents others from using or contributing to your code."
+    example: |
+      MIT License
+      Copyright (c) 2026 Your Name
+    effort: "XS"
+
+  - id: "FIX-HYG-GITIGNORE"
+    title: "Create Comprehensive .gitignore"
+    what: "Generate a standard .gitignore file for your language and framework ecosystem."
+    why: "Prevents accidental commits of build folders, node_modules, and secrets."
+    example: |
+      # Use https://gitignore.io or standard template
+      node_modules/
+      .env
+      dist/
+      .DS_Store
+    effort: "XS"
+
+  - id: "FIX-HYG-CI"
+    title: "Setup Automated CI Pipeline"
+    what: "Add a GitHub Actions workflow to run linting, type checks, and tests on every pull request."
+    why: "Guarantees code quality before merging and catches regressions automatically."
+    example: |
+      # .github/workflows/ci.yml
+      name: CI
+      on: [push, pull_request]
+      jobs:
+        test:
+          runs-on: ubuntu-latest
+          steps:
+            - uses: actions/checkout@v4
+            - run: npm test
+    effort: "S"
+
+  - id: "FIX-HYG-COMMITS"
+    title: "Adopt Conventional Commits"
+    what: "Write descriptive commit messages following the Conventional Commits specification (feat:, fix:, chore:)."
+    why: "Enables automated changelog generation, clean git bisect, and readable project history."
+    example: |
+      git commit -m "feat(auth): implement refresh token rotation"
+    effort: "XS"
+
+  - id: "FIX-HYG-GITSECRET"
+    title: "Purge Secret From Git Commit History"
+    what: "Rotate the exposed credential immediately and rewrite repository history using git-filter-repo."
+    why: "Even if deleted in a later commit, secrets in git history remain publicly accessible in git logs."
+    example: |
+      git filter-repo --replace-text <(echo 'SECRET_VALUE==>REDACTED')
+    effort: "M"
+
+  - id: "FIX-HYG-AGENTCFG"
+    title: "Provide Real Context in Agent Configuration"
+    what: "Fill CLAUDE.md or AGENTS.md with actionable project instructions, commands, and coding standards."
+    why: "Empty agent configs waste prompt context and provide no guidance to AI coding assistants."
+    example: |
+      # Project Guidelines
+      - Build command: `npm run build`
+      - Test command: `npm test`
+      - Architecture: Next.js App Router + Tailwind
+    effort: "XS"

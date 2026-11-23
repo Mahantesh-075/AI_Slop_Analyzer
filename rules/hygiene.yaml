@@ -1,0 +1,87 @@
+# Repo Hygiene Rule Pack
+# Traceable to PRD Section 7.9 (Repo Hygiene)
+
+rules:
+  - id: "HYG-001"
+    title: "Missing README.md Documentation"
+    category: "hygiene"
+    severity: "medium"
+    points: 4
+    detector: "file_presence"
+    evidence_template: "Repository root lacks a README.md file explaining setup and purpose"
+    fix_template_id: "FIX-HYG-README"
+    version: "1.0.0"
+    enabled: true
+    prd_section: "7.9"
+
+  - id: "HYG-002"
+    title: "Missing LICENSE File"
+    category: "hygiene"
+    severity: "medium"
+    points: 4
+    detector: "file_presence"
+    evidence_template: "Repository lacks a clear open-source or proprietary LICENSE declaration"
+    fix_template_id: "FIX-HYG-LICENSE"
+    version: "1.0.0"
+    enabled: true
+    prd_section: "7.9"
+
+  - id: "HYG-003"
+    title: "Missing .gitignore Configuration"
+    category: "hygiene"
+    severity: "medium"
+    points: 4
+    detector: "file_presence"
+    evidence_template: "Repository lacks a .gitignore file, risking accidental secret and build artifact commits"
+    fix_template_id: "FIX-HYG-GITIGNORE"
+    version: "1.0.0"
+    enabled: true
+    prd_section: "7.9"
+
+  - id: "HYG-004"
+    title: "Missing Automated CI/CD Pipeline"
+    category: "hygiene"
+    severity: "medium"
+    points: 4
+    detector: "file_presence"
+    evidence_template: "No automated CI workflows (.github/workflows, .gitlab-ci) found"
+    fix_template_id: "FIX-HYG-CI"
+    version: "1.0.0"
+    enabled: true
+    prd_section: "7.9"
+
+  - id: "HYG-005"
+    title: "Bulk Generic Commit Messages ('fix', 'asdf', 'update')"
+    category: "hygiene"
+    severity: "low"
+    points: 1
+    detector: "text_pattern"
+    evidence_template: "Git log contains multiple generic commit messages: {evidence}"
+    fix_template_id: "FIX-HYG-COMMITS"
+    version: "1.0.0"
+    enabled: true
+    prd_section: "7.9"
+
+  - id: "HYG-006"
+    title: "Exposed Secret in Git Commit History"
+    category: "hygiene"
+    severity: "critical"
+    points: 15
+    detector: "secret_regex"
+    evidence_template: "Found sensitive token in commit history: {evidence}"
+    fix_template_id: "FIX-HYG-GITSECRET"
+    version: "1.0.0"
+    enabled: true
+    prd_section: "7.9"
+
+  - id: "HYG-007"
+    title: "Empty or Placeholder AI Agent Configuration"
+    category: "hygiene"
+    severity: "low"
+    points: 1
+    detector: "file_presence"
+    evidence_template: "{evidence}"
+    fix_template_id: "FIX-HYG-AGENTCFG"
+    version: "1.0.0"
+    enabled: true
+    prd_section: "7.9"

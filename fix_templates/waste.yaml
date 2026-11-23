@@ -1,0 +1,72 @@
+# Waste Fix Templates
+# Traceable to PRD Section 7.8 and 10
+
+templates:
+  - id: "FIX-WST-NODEMODULES"
+    title: "Remove Committed node_modules"
+    what: "Remove node_modules from git index and add node_modules/ to .gitignore."
+    why: "Prevents repository bloat, lowers clone time, and enforces reproducible clean installs."
+    example: |
+      git rm -r --cached node_modules
+      echo "node_modules/" >> .gitignore
+      git commit -m "chore: stop tracking node_modules"
+    effort: "XS"
+
+  - id: "FIX-WST-STRAY"
+    title: "Delete OS Artifact Files"
+    what: "Delete .DS_Store and thumbs.db files and add them to global or repo .gitignore."
+    why: "Keeps repositories clean and prevents accidental leaking of local directory layouts."
+    example: |
+      find . -name ".DS_Store" -delete
+      echo ".DS_Store" >> .gitignore
+    effort: "XS"
+
+  - id: "FIX-WST-BACKUP"
+    title: "Purge Temporary Backup Files"
+    what: "Remove *.bak, *.tmp, and editor swap files from git."
+    why: "Dead backup files create confusion and can leak outdated code or secrets."
+    example: |
+      git rm *.bak *.tmp
+    effort: "XS"
+
+  - id: "FIX-WST-OBSOLETE"
+    title: "Consolidate or Remove Dead Test and Copy Files"
+    what: "Delete abandoned duplicate files like app-copy.js or test-old.js."
+    why: "Reduces maintenance burden and prevents developers from editing the wrong copy."
+    example: |
+      git rm test-old.js app-copy.js
+    effort: "XS"
+
+  - id: "FIX-WST-LOG"
+    title: "Ignore and Remove Log Files"
+    what: "Delete *.log files and ensure *.log is listed in .gitignore."
+    why: "Committed logs can accidentally leak user data, server IPs, and debug tokens."
+    example: |
+      echo "*.log" >> .gitignore
+    effort: "XS"
+
+  - id: "FIX-WST-DUPLICATE-PKG"
+    title: "Consolidate Redundant Packages"
+    what: "Standardize on a single library for common tasks (e.g., date-fns or axios) and uninstall the duplicate."
+    why: "Reduces JavaScript bundle size, avoids divergent behavior, and simplifies maintenance."
+    example: |
+      # Standardize on date-fns:
+      npm uninstall moment
+    effort: "S"
+
+  - id: "FIX-WST-UNUSED-DEP"
+    title: "Uninstall Unused Dependencies"
+    what: "Prune unused packages from package.json or requirements.txt."
+    why: "Smaller node_modules, faster CI install steps, and smaller attack surface."
+    example: |
+      npm uninstall <unused_package>
+    effort: "XS"
+
+  - id: "FIX-WST-ENV-COMMITTED"
+    title: "Remove Committed Environment File"
+    what: "Immediately remove .env from git, rotate all credentials declared within it, and add to .gitignore."
+    why: "Committed .env files expose database connection strings and third-party secret keys."
+    example: |
+      git rm --cached .env
+      echo ".env" >> .gitignore
+    effort: "S"

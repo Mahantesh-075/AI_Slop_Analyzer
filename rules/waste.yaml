@@ -1,0 +1,99 @@
+# Waste & Bloat Rule Pack
+# Traceable to PRD Section 7.8 (Waste and Bloat)
+
+rules:
+  - id: "WST-001"
+    title: "Committed node_modules Directory in Git"
+    category: "waste"
+    severity: "high"
+    points: 8
+    detector: "file_presence"
+    evidence_template: "Committed node_modules/ directory found at {location}"
+    fix_template_id: "FIX-WST-NODEMODULES"
+    version: "1.0.0"
+    enabled: true
+    prd_section: "7.8"
+
+  - id: "WST-002"
+    title: "Stray OS Artifact File (.DS_Store / thumbs.db)"
+    category: "waste"
+    severity: "low"
+    points: 1
+    detector: "file_presence"
+    evidence_template: "Found OS artifact file: {location}"
+    fix_template_id: "FIX-WST-STRAY"
+    version: "1.0.0"
+    enabled: true
+    prd_section: "7.8"
+
+  - id: "WST-003"
+    title: "Backup or Temporary File Left in Repository"
+    category: "waste"
+    severity: "low"
+    points: 1
+    detector: "file_presence"
+    evidence_template: "Found backup/temporary file: {location}"
+    fix_template_id: "FIX-WST-BACKUP"
+    version: "1.0.0"
+    enabled: true
+    prd_section: "7.8"
+
+  - id: "WST-004"
+    title: "Obsolete Copy or Dead Test File"
+    category: "waste"
+    severity: "medium"
+    points: 4
+    detector: "file_presence"
+    evidence_template: "Found obsolete duplicate or test file: {location}"
+    fix_template_id: "FIX-WST-OBSOLETE"
+    version: "1.0.0"
+    enabled: true
+    prd_section: "7.8"
+
+  - id: "WST-005"
+    title: "Debug Log File Committed to Repository"
+    category: "waste"
+    severity: "low"
+    points: 1
+    detector: "file_presence"
+    evidence_template: "Found debug log file: {location}"
+    fix_template_id: "FIX-WST-LOG"
+    version: "1.0.0"
+    enabled: true
+    prd_section: "7.8"
+
+  - id: "WST-006"
+    title: "Duplicate Packages Installed for the Same Purpose"
+    category: "waste"
+    severity: "medium"
+    points: 4
+    detector: "dependency_check"
+    evidence_template: "{evidence}"
+    fix_template_id: "FIX-WST-DUPLICATE-PKG"
+    version: "1.0.0"
+    enabled: true
+    prd_section: "7.8"
+
+  - id: "WST-007"
+    title: "Unused Dependency in Manifest"
+    category: "waste"
+    severity: "low"
+    points: 1
+    detector: "dependency_check"
+    evidence_template: "Dependency '{evidence}' is declared in manifest but never imported in source files"
+    fix_template_id: "FIX-WST-UNUSED-DEP"
+    version: "1.0.0"
+    enabled: true
+    prd_section: "7.8"
+
+  - id: "WST-008"
+    title: "Committed .env Environment File"
+    category: "waste"
+    severity: "critical"
+    points: 15
+    detector: "file_presence"
+    evidence_template: "Found committed environment file containing credentials: {location}"
+    fix_template_id: "FIX-WST-ENV-COMMITTED"
+    version: "1.0.0"
+    enabled: true
+    prd_section: "7.1"

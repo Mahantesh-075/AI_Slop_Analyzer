@@ -29,7 +29,8 @@ class ScanCreate(BaseModel):
     @classmethod
     def validate_target_format(cls, v: str) -> str:
         v = v.strip()
-        if not v.startswith("https://"):
+        from pathlib import Path
+        if not v.startswith("https://") and not (Path(v).exists() and (Path(v) / ".git").exists()):
             raise ValueError("Target URL must start with 'https://' (Hard Constraint: Reject non-https URLs)")
         return v
 
