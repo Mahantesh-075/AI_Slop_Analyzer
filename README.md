@@ -170,7 +170,7 @@ Content-Type: application/json
 ## Progress & Roadmap
 
 - [x] **Phase 1: Project scaffold, Docker compose, config loading, database models and migrations, health endpoint, consent-gated scan creation endpoint, SSRF validator with unit tests.**
-- [ ] **Phase 2**: URL fetcher (Playwright & httpx), page crawler (<=30 pages), header and secret checks, security rules, scorer, Markdown report.
+- [x] **Phase 2: URL fetcher and crawler (<=30 pages), robots.txt checker, security rule pack and fix templates, rule evaluator, PRD Section 8 scorer, 11-section Markdown report generator, and end-to-end golden-file test on bad fixture site.**
 - [ ] **Phase 3**: Repo cloner, dependency manifest parsing, waste detection, hygiene checks, tool adapters (Semgrep, Gitleaks, OSV-Scanner).
 - [ ] **Phase 4**: Copy rules, UI rules, code rules, fixture benchmarks.
 - [ ] **Phase 5**: Suggestions engine, report polish, Next.js frontend, status polling, report preview and download.

@@ -8,7 +8,7 @@ SECRET_PATTERNS = [
     re.compile(r'\b(sk_live_[0-9a-zA-Z]{24,})\b'),
     re.compile(r'\b(sk_test_[0-9a-zA-Z]{24,})\b'),
     re.compile(r'\b(sbp_[0-9a-zA-Z]{30,})\b'),
-    re.compile(r'\b(ghp_[0-9a-zA-Z]{36})\b'),
+    re.compile(r'\b(ghp_[0-9a-zA-Z]{30,40})\b'),
     re.compile(r'\b(AKIA[0-9A-Z]{16})\b'),
     # Bearer tokens
     re.compile(r'(Bearer\s+)([A-Za-z0-9\-_]{20,})', re.IGNORECASE),

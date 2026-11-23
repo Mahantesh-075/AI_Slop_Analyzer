@@ -1,0 +1,171 @@
+# Slop Analysis Report: {{ target }}
+
+- **Date:** {{ date_str }}
+- **Target:** `{{ target }}` ({{ target_type }})
+- **Scan Scope:** {{ pages_analyzed }} pages analyzed (of {{ total_pages }} planned)
+- **Analyzer Version:** AI Slop Analyzer v{{ version }}
+- **Notice:** This score measures slop signals, architectural vulnerabilities, and hygiene risks—not authorship.
+
+---
+
+## 1. Executive Summary
+
+- **AI Slop Score:** **{{ score_result.overall_score }} / 100**
+- **Classification Band:** **{{ score_result.band }}** — *{{ score_result.band_meaning }}*
+- **Audit Confidence:** **{{ score_result.confidence }}** ({{ score_result.confidence_percentage }}% target reachability)
+
+### Top Priority Issues
+{% for issue in score_result.top_issues %}
+{{ loop.index }}. {{ issue }}
+{% endfor %}
+
+---
+
+## 2. Category Score Breakdown
+
+| Category | Raw Points | Sub-Score (0-100) | Category Weight | Weighted Contribution | Findings |
+|---|---|---|---|---|---|
+{% for cat_key, cat in score_result.category_scores.items() %}
+| **{{ cat.name }}** | {{ cat.raw_points }} / {{ cat.max_points }} | {{ cat.sub_score }} | {{ "%.1f"|format(cat.weight * 100) }}% | {{ cat.weighted_score }} pts | {{ cat.finding_count }} |
+{% endfor %}
+| **Total** | — | — | **100%** | **{{ score_result.overall_score }} pts** | **{{ score_result.total_findings }}** |
+
+---
+
+## 3. Critical & High Findings
+
+{% if critical_and_high_findings %}
+{% for f in critical_and_high_findings %}
+### [{{ f.rule_id }}] {{ f.title }}
+- **Severity:** `{{ f.severity|upper }}` | **Category:** {{ f.category|capitalize }} | **Effort:** {{ f.fix_effort }}
+- **Location:** `{{ f.location }}`
+- **Evidence:** `{{ f.evidence }}`
+- **Why it matters:** {{ f.why_it_matters }}
+- **Senior-level fix:** {{ f.suggested_fix }}
+{% if f.fix_example %}
+```text
+{{ f.fix_example }}
+```
+{% endif %}
+
+{% endfor %}
+{% else %}
+*No Critical or High severity findings detected in this scan.*
+{% endif %}
+
+---
+
+## 4. Medium & Low Findings
+
+{% if medium_and_low_findings %}
+| ID | Title | Severity | Category | Location | Effort |
+|---|---|---|---|---|---|
+{% for f in medium_and_low_findings %}
+| `{{ f.rule_id }}` | {{ f.title }} | `{{ f.severity }}` | {{ f.category }} | `{{ f.location }}` | {{ f.fix_effort }} |
+{% endfor %}
+{% else %}
+*No Medium or Low findings recorded.*
+{% endif %}
+
+---
+
+## 5. Waste Files & Bloat
+
+{% if waste_findings %}
+| File / Asset Path | Detected Issue | Remediation |
+|---|---|---|
+{% for w in waste_findings %}
+| `{{ w.location }}` | {{ w.title }} | {{ w.suggested_fix }} |
+{% endfor %}
+{% else %}
+*No stray waste files, exposed source maps, or duplicate libraries detected.*
+{% endif %}
+
+---
+
+## 6. Code & Hallucination Findings
+
+{% if code_findings %}
+| Location | What is Wrong | Senior Remediation |
+|---|---|---|
+{% for c in code_findings %}
+| `{{ c.location }}` | {{ c.title }} | {{ c.suggested_fix }} |
+{% endfor %}
+{% else %}
+*No broken package imports, syntax hallucinations, or deprecated API calls found.*
+{% endif %}
+
+---
+
+## 7. Copy & UI Slop Examples
+
+{% if ui_copy_findings %}
+{% for u in ui_copy_findings %}
+- **Element:** `{{ u.location }}`
+- **Observed Slop:** `{{ u.evidence }}`
+- **Suggested Polish:** {{ u.suggested_fix }}
+{% endfor %}
+{% else %}
+*No visual gradient slop, chatbot leftovers, or placeholder copy identified.*
+{% endif %}
+
+---
+
+## 8. Senior-Level Improvement Plan
+
+### Fix Today (Immediate Launch Blockers)
+{% if plan_today %}
+{% for item in plan_today %}
+{{ loop.index }}. **[{{ item.rule_id }}] {{ item.title }}**: {{ item.suggested_fix }} (Effort: {{ item.fix_effort }})
+{% endfor %}
+{% else %}
+- *No critical blockers requiring immediate remediation today.*
+{% endif %}
+
+### Fix This Week (Operational & Stability Hardening)
+{% if plan_this_week %}
+{% for item in plan_this_week %}
+{{ loop.index }}. **[{{ item.rule_id }}] {{ item.title }}**: {{ item.suggested_fix }} (Effort: {{ item.fix_effort }})
+{% endfor %}
+{% else %}
+- *No moderate issues scheduled for this week.*
+{% endif %}
+
+### Polish & Best Practices
+{% if plan_polish %}
+{% for item in plan_polish %}
+{{ loop.index }}. **[{{ item.rule_id }}] {{ item.title }}**: {{ item.suggested_fix }} (Effort: {{ item.fix_effort }})
+{% endfor %}
+{% else %}
+- *Project adheres to baseline styling and hygiene patterns.*
+{% endif %}
+
+---
+
+## 9. Pre-Launch Checklist (36-Point Vibe-Coding Survival Guide)
+
+{% for item in checklist %}
+- [ ] **Item {{ item.id }}: {{ item.title }}** — {{ item.description }}
+{% endfor %}
+
+---
+
+## 10. Developer Learning & Standard UI Reference
+
+For developers and vibe-coders looking to replace generic AI components with standard engineering patterns:
+- **[Name That UI](https://namethatui.com/)**: Visual directory identifying standard UI elements (Bento Grid, Combobox, Drawer, KPI Card, Marquee, Skeleton, Stepper, Toast, etc.).
+- **[System Design Primer](https://github.com/donnemartin/system-design-primer)**: Learn large-scale system patterns (caching, load balancing, sharding, connection pooling).
+- **[OWASP Cheat Sheet Series](https://github.com/OWASP/CheatSheetSeries)**: Actionable checklists for auth, CSP, CORS, and secret protection.
+- **[Developer Roadmap](https://github.com/kamranahmedse/developer-roadmap)**: Step-by-step guides for modern web engineering.
+
+---
+
+## 11. Methodology, Limits & Dispute Process
+
+- **Passive Analysis:** All checks were conducted passively through static inspection, headers, and client bundle parsing without exploit payloads or state mutations.
+- **Scope & Limitations:** Scan analyzed {{ pages_analyzed }} pages. Client-side authentication barriers and deep SPA states were not traversed.
+- **Disputing a Finding:** If a finding is a false positive (such as a public client key misidentified as a private secret), submit a dispute via:
+  ```http
+  POST /api/findings/{finding_id}/dispute
+  ```
+  with an explanation to calibrate future scans.

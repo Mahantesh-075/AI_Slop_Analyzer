@@ -1,0 +1,124 @@
+# Security Fix Templates
+# Senior-level, actionable remediation patterns
+
+templates:
+  - id: "FIX-SEC-ENV"
+    title: "Block Public Access to Environment Files"
+    what: "Configure your web server or hosting platform to deny all HTTP requests to .env and hidden files."
+    why: "Prevent total credential compromise by keeping secret environment variables strictly server-side."
+    example: |
+      # Nginx server block
+      location ~ /\\.(?!well-known).* {
+          deny all;
+          return 404;
+      }
+    effort: "XS"
+
+  - id: "FIX-SEC-GIT"
+    title: "Deny Access to .git Metadata Directory"
+    what: "Prevent web access to .git and remove .git folders from deployed production builds."
+    why: "Attackers can reconstruct your entire source code and commit history using tools like git-dumper."
+    example: |
+      # Next.js / Vercel: do not deploy .git
+      # Nginx rule:
+      location ~ /\\.git {
+          deny all;
+          return 404;
+      }
+    effort: "XS"
+
+  - id: "FIX-SEC-CSP"
+    title: "Implement Content-Security-Policy (CSP)"
+    what: "Define explicit source directives for scripts, styles, fonts, and API connections."
+    why: "CSP mitigates cross-site scripting (XSS) and data exfiltration by blocking untrusted external scripts."
+    example: |
+      Content-Security-Policy: default-src 'self'; script-src 'self' 'nonce-...'; object-src 'none'; base-uri 'self';
+    effort: "M"
+
+  - id: "FIX-SEC-HSTS"
+    title: "Enable Strict-Transport-Security (HSTS)"
+    what: "Send the Strict-Transport-Security header with a minimum 1-year max-age and includeSubDomains."
+    why: "Forces browsers to connect exclusively over HTTPS, stopping SSL-stripping and man-in-the-middle attacks."
+    example: |
+      Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
+    effort: "XS"
+
+  - id: "FIX-SEC-XFRAME"
+    title: "Add X-Frame-Options Header"
+    what: "Set X-Frame-Options to DENY or SAMEORIGIN across all page responses."
+    why: "Prevents UI redressing and clickjacking attacks where your application is embedded inside an invisible malicious iframe."
+    example: |
+      X-Frame-Options: DENY
+    effort: "XS"
+
+  - id: "FIX-SEC-XCONTENT"
+    title: "Add X-Content-Type-Options: nosniff"
+    what: "Send X-Content-Type-Options: nosniff on all responses."
+    why: "Instructs browsers to respect declared MIME types, preventing MIME-confusion attacks and script execution in user uploads."
+    example: |
+      X-Content-Type-Options: nosniff
+    effort: "XS"
+
+  - id: "FIX-SEC-STRIPE"
+    title: "Relocate Stripe Secret Key to Backend"
+    what: "Immediately rotate the exposed sk_live key, use pk_live on client, and proxy charges through a backend function."
+    why: "Client-side sk_live keys give anyone full administrative access to initiate refunds, charges, and customer data extraction."
+    example: |
+      // In Serverless Function / Backend API
+      const stripe = new Stripe(process.env.STRIPE_SECRET_KEY);
+      // Client only receives client_secret for specific PaymentIntent
+    effort: "S"
+
+  - id: "FIX-SEC-SUPABASE"
+    title: "Never Ship Supabase service_role Key in Frontend"
+    what: "Use supabase anon_key in client bundles and enforce Row Level Security (RLS); reserve service_role for secure servers."
+    why: "The service_role key bypasses all Supabase Row Level Security policies, granting full administrative database access."
+    example: |
+      // Frontend client (Safe):
+      export const supabase = createClient(SUPABASE_URL, NEXT_PUBLIC_SUPABASE_ANON_KEY);
+      // Backend only (Privileged):
+      export const adminSupabase = createClient(SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY);
+    effort: "S"
+
+  - id: "FIX-SEC-AWS"
+    title: "Rotate and Vault AWS Credentials"
+    what: "Revoke the exposed AKIA access key in IAM, issue temporary credentials via STS, or use an IAM role."
+    why: "Hardcoded AWS keys are scraped within minutes by botnets to spin up cryptominers or exfiltrate S3 bucket data."
+    example: |
+      // Use AWS IAM Roles or server-side environment variables
+      // Never prefix AWS keys with NEXT_PUBLIC_ or VITE_
+    effort: "S"
+
+  - id: "FIX-SEC-GITHUB"
+    title: "Revoke and Rotate Leaked GitHub Token"
+    what: "Revoke the personal access token on GitHub and migrate to GitHub Actions secrets or GitHub Apps."
+    why: "Compromised tokens allow attackers to read private repositories, tamper with release artifacts, and poison dependencies."
+    example: |
+      // Access via GitHub Actions secret:
+      env:
+        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    effort: "XS"
+
+  - id: "FIX-SEC-CORS"
+    title: "Restrict CORS Origin Allowlist"
+    what: "Replace wildcard * with an explicit whitelist of trusted frontend domains."
+    why: "Wildcard CORS on authenticated or sensitive endpoints allows malicious websites to make cross-origin API calls."
+    example: |
+      # FastAPI CORS
+      app.add_middleware(
+          CORSMiddleware,
+          allow_origins=["https://myapp.com", "https://staging.myapp.com"],
+          allow_credentials=True,
+      )
+    effort: "XS"
+
+  - id: "FIX-SEC-SOURCEMAP"
+    title: "Disable Source Maps in Production Builds"
+    what: "Set production build configuration to omit .map files or upload them privately to error-monitoring tools."
+    why: "Public source maps reveal your complete unminified source code, comments, internal endpoints, and data models to competitors and attackers."
+    example: |
+      // next.config.js
+      module.exports = {
+        productionBrowserSourceMaps: false,
+      };
+    effort: "XS"

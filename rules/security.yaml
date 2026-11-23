@@ -1,0 +1,171 @@
+# Security Rule Pack
+# Traceable to PRD Section 7.1 (Security) and Image Guidance (Secrets, Headers, Hygiene)
+
+rules:
+  - id: "SEC-001"
+    title: "Exposed .env Configuration File Over HTTP"
+    category: "security"
+    severity: "critical"
+    points: 15
+    detector: "file_presence"
+    config:
+      path: "/.env"
+      indicators: ["DATABASE_URL", "SECRET", "KEY", "TOKEN", "PASSWORD"]
+    evidence_template: "Reachable /.env file returning HTTP 200 with environment variable declarations"
+    fix_template_id: "FIX-SEC-ENV"
+    version: "1.0.0"
+    enabled: true
+    prd_section: "7.1"
+
+  - id: "SEC-002"
+    title: "Exposed .git Repository Directory Over HTTP"
+    category: "security"
+    severity: "critical"
+    points: 15
+    detector: "file_presence"
+    config:
+      path: "/.git/config"
+      indicators: ["[core]", "[remote", "repositoryformatversion"]
+    evidence_template: "Reachable /.git/config returning HTTP 200 revealing repository configuration"
+    fix_template_id: "FIX-SEC-GIT"
+    version: "1.0.0"
+    enabled: true
+    prd_section: "7.1"
+
+  - id: "SEC-003"
+    title: "Missing Content-Security-Policy (CSP) Header"
+    category: "security"
+    severity: "high"
+    points: 8
+    detector: "header_check"
+    config:
+      header: "content-security-policy"
+    evidence_template: "Response headers on {location} lack a Content-Security-Policy header"
+    fix_template_id: "FIX-SEC-CSP"
+    version: "1.0.0"
+    enabled: true
+    prd_section: "7.1"
+
+  - id: "SEC-004"
+    title: "Missing Strict-Transport-Security (HSTS) Header"
+    category: "security"
+    severity: "high"
+    points: 8
+    detector: "header_check"
+    config:
+      header: "strict-transport-security"
+    evidence_template: "Response headers on {location} lack Strict-Transport-Security (HSTS)"
+    fix_template_id: "FIX-SEC-HSTS"
+    version: "1.0.0"
+    enabled: true
+    prd_section: "7.1"
+
+  - id: "SEC-005"
+    title: "Missing X-Frame-Options (Clickjacking Defense) Header"
+    category: "security"
+    severity: "medium"
+    points: 4
+    detector: "header_check"
+    config:
+      header: "x-frame-options"
+    evidence_template: "Response headers on {location} omit X-Frame-Options, exposing site to clickjacking"
+    fix_template_id: "FIX-SEC-XFRAME"
+    version: "1.0.0"
+    enabled: true
+    prd_section: "7.1"
+
+  - id: "SEC-006"
+    title: "Missing X-Content-Type-Options Header"
+    category: "security"
+    severity: "low"
+    points: 1
+    detector: "header_check"
+    config:
+      header: "x-content-type-options"
+    evidence_template: "Response headers on {location} lack X-Content-Type-Options: nosniff"
+    fix_template_id: "FIX-SEC-XCONTENT"
+    version: "1.0.0"
+    enabled: true
+    prd_section: "7.1"
+
+  - id: "SEC-007"
+    title: "Stripe Live Secret Key Exposed in Client Bundle"
+    category: "security"
+    severity: "critical"
+    points: 15
+    detector: "secret_regex"
+    pattern: "sk_live_[0-9a-zA-Z]{24,}"
+    evidence_template: "Detected live Stripe secret key in client script: {evidence}"
+    fix_template_id: "FIX-SEC-STRIPE"
+    version: "1.0.0"
+    enabled: true
+    prd_section: "7.1"
+
+  - id: "SEC-008"
+    title: "Supabase service_role Key Exposed in Client Bundle"
+    category: "security"
+    severity: "critical"
+    points: 15
+    detector: "secret_regex"
+    pattern: "eyJ[A-Za-z0-9-_]{20,}\\.eyJ[A-Za-z0-9-_]{20,}\\.[A-Za-z0-9-_]{20,}"
+    config:
+      claim_indicator: "service_role"
+    evidence_template: "Detected Supabase service_role administrative JWT in client script: {evidence}"
+    fix_template_id: "FIX-SEC-SUPABASE"
+    version: "1.0.0"
+    enabled: true
+    prd_section: "7.1"
+
+  - id: "SEC-009"
+    title: "AWS Access Key ID Exposed in Client Bundle"
+    category: "security"
+    severity: "critical"
+    points: 15
+    detector: "secret_regex"
+    pattern: "AKIA[0-9A-Z]{16}"
+    evidence_template: "Detected AWS Access Key ID in client script: {evidence}"
+    fix_template_id: "FIX-SEC-AWS"
+    version: "1.0.0"
+    enabled: true
+    prd_section: "7.1"
+
+  - id: "SEC-010"
+    title: "GitHub Personal Access Token in Client Bundle"
+    category: "security"
+    severity: "critical"
+    points: 15
+    detector: "secret_regex"
+    pattern: "ghp_[0-9a-zA-Z]{30,40}"
+    evidence_template: "Detected GitHub Personal Access Token in client script: {evidence}"
+    fix_template_id: "FIX-SEC-GITHUB"
+    version: "1.0.0"
+    enabled: true
+    prd_section: "7.1"
+
+  - id: "SEC-011"
+    title: "Overly Permissive Wildcard CORS Header"
+    category: "security"
+    severity: "medium"
+    points: 4
+    detector: "header_check"
+    config:
+      header: "access-control-allow-origin"
+      disallowed_value: "*"
+    evidence_template: "Response sets Access-Control-Allow-Origin: * allowing arbitrary third-party origins"
+    fix_template_id: "FIX-SEC-CORS"
+    version: "1.0.0"
+    enabled: true
+    prd_section: "7.1"
+
+  - id: "SEC-012"
+    title: "Exposed JavaScript Source Maps in Production"
+    category: "security"
+    severity: "medium"
+    points: 4
+    detector: "text_pattern"
+    pattern: "//#\\s*sourceMappingURL=.*\\.map"
+    evidence_template: "Production JavaScript bundle references publicly accessible .map source maps"
+    fix_template_id: "FIX-SEC-SOURCEMAP"
+    version: "1.0.0"
+    enabled: true
+    prd_section: "7.2"
