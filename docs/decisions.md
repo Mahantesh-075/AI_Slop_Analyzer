@@ -24,3 +24,13 @@
 - **Context:** User requested incorporating https://namethatui.com/ for UI element identification, relevant GitHub reference repositories, and a 36-point compliance checklist ("My vibe coded app doesn't want to be in trouble").
 - **Decision:** Added `config/resources.yaml` and `config/vibe_checklist.yaml`, exposed via `/api/resources` and integrated into the Senior Improvement Plan & Pre-Launch Checklist.
 - **Status:** Accepted.
+
+## ADR-006: Zero-Dependency Standard Library HTML and Text Analysis
+- **Context:** Detecting UI patterns (gradients, emoji navigation, missing alt text) and copy characteristics (burstiness, em dash density) must be fast, robust, and safe from supply-chain bloat.
+- **Decision:** Leveraged Python's standard library `html.parser.HTMLParser` and native math/regex instead of heavy external dependencies like BeautifulSoup or spaCy. This ensures sub-millisecond execution, zero C-extension installation issues in lightweight containers, and high portability.
+- **Status:** Accepted.
+
+## ADR-007: Standard SARIF 2.1.0 Integration and GitHub Action Quality Gate
+- **Context:** PRD Section 11 requires SARIF export (FR-10) and a GitHub Action gate that fails builds when the AI Slop Score exceeds a threshold (FR-11).
+- **Decision:** Implemented `engine/sarif.py` emitting OASIS SARIF 2.1.0 JSON format mapped to GitHub Code Scanning severity levels (`error`, `warning`, `note`), exposed via `/api/scans/{id}/sarif`. Created `cli.py` and `action.yml` enabling teams to run `uses: ai-slop-analyzer@v1` with a configurable `--max-score` threshold in CI/CD.
+- **Status:** Accepted.

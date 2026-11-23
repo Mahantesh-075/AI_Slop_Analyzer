@@ -194,6 +194,37 @@ def download_markdown_report(scan_id: str, db: Session = Depends(get_db)):
     )
 
 
+@router.get("/api/scans/{scan_id}/sarif")
+def download_sarif_report(scan_id: str, db: Session = Depends(get_db)):
+    """Generate and return SARIF 2.1.0 output for GitHub code scanning (PRD Section 11, FR-10)."""
+    from engine.sarif import generate_sarif_report
+    scan = db.execute(select(Scan).where(Scan.id == scan_id)).scalar_one_or_none()
+    if not scan:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=f"Scan with ID '{scan_id}' not found.")
+
+    findings_db = db.execute(select(Finding).where(Finding.scan_id == scan_id)).scalars().all()
+    eval_findings = [
+        EvaluatedFinding(
+            rule_id=f.rule_id,
+            title=f.rule_id,
+            category=f.category,
+            severity=f.severity,
+            points=15 if f.severity == "critical" else (8 if f.severity == "high" else 4),
+            location=f.location,
+            evidence=f.evidence,
+            why_it_matters=f.why_it_matters or "",
+            suggested_fix=f.suggested_fix or "",
+            fix_example="",
+            fix_effort="S",
+            fix_template_id=f.fix_template_id
+        )
+        for f in findings_db
+    ]
+
+    sarif_json = generate_sarif_report(eval_findings, scan.target)
+    return sarif_json
+
+
 @router.get("/api/scans/{scan_id}/findings", response_model=List[FindingRead])
 def list_scan_findings(
     scan_id: str,

@@ -1,0 +1,80 @@
+name: 'AI Slop Analyzer'
+description: 'Passive AI slop, vulnerability, and architectural risk auditor. Fails CI builds when the AI Slop Score exceeds a configured threshold.'
+author: 'AI Slop Analyzer Team'
+branding:
+  icon: 'shield-alert'
+  color: 'indigo'
+
+inputs:
+  target:
+    description: 'Target repository directory or website URL to scan'
+    required: false
+    default: '.'
+  target-type:
+    description: "Scan target type: 'repo' or 'url' (auto-detected if omitted)"
+    required: false
+    default: 'repo'
+  max-slop-score:
+    description: 'Maximum allowable AI Slop Score (0-100) before failing build'
+    required: false
+    default: '25.0'
+  sarif-file:
+    description: 'File path where SARIF 2.1.0 output will be stored'
+    required: false
+    default: 'slop-report.sarif'
+  report-file:
+    description: 'File path where Markdown report will be stored'
+    required: false
+    default: 'slop-report.md'
+  fail-on-threshold:
+    description: 'Whether to exit with failure code 1 if score exceeds max-slop-score'
+    required: false
+    default: 'true'
+
+outputs:
+  score:
+    description: 'The overall computed AI Slop Score (0 to 100)'
+    value: ${{ steps.run-analyzer.outputs.score }}
+  band:
+    description: 'Classification band (Clean, Light slop, Heavy slop, Pure slop)'
+    value: ${{ steps.run-analyzer.outputs.band }}
+  confidence:
+    description: 'Audit confidence level (High, Medium, Low)'
+    value: ${{ steps.run-analyzer.outputs.confidence }}
+  sarif-file:
+    description: 'Path to the generated SARIF report file'
+    value: ${{ steps.run-analyzer.outputs.sarif_file }}
+  report-file:
+    description: 'Path to the generated Markdown report file'
+    value: ${{ steps.run-analyzer.outputs.report_file }}
+
+runs:
+  using: 'composite'
+  steps:
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: '3.12'
+
+    - name: Install Dependencies
+      shell: bash
+      run: |
+        python -m pip install --upgrade pip
+        pip install -r requirements.txt
+
+    - name: Run AI Slop Analyzer
+      id: run-analyzer
+      shell: bash
+      run: |
+        FAIL_FLAG=""
+        if [ "${{ inputs.fail-on-threshold }}" != "true" ]; then
+          FAIL_FLAG="--no-fail"
+        fi
+
+        python cli.py \
+          --target "${{ inputs.target }}" \
+          --target-type "${{ inputs.target-type }}" \
+          --max-score "${{ inputs.max-slop-score }}" \
+          --sarif-file "${{ inputs.sarif-file }}" \
+          --report-file "${{ inputs.report-file }}" \
+          $FAIL_FLAG

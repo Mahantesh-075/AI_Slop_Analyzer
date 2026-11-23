@@ -34,11 +34,14 @@ class ClonedRepository:
     def __enter__(self) -> "ClonedRepository":
         target_path = Path(self.repo_target)
 
-        # Support local paths for testing and fixtures
-        if target_path.exists() and (target_path / ".git").exists():
+        # Support local paths for testing, fixtures, and local directory analysis
+        if target_path.exists() and target_path.is_dir():
             self.is_local = True
             self.path = target_path
-            self.repo = Repo(str(target_path))
+            if (target_path / ".git").exists():
+                self.repo = Repo(str(target_path))
+            else:
+                self.repo = None
             self._verify_size(self.path)
             return self
 

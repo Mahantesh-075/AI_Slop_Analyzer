@@ -1,10 +1,18 @@
-# Multi-stage Dockerfile for Next.js Web Frontend
+# Dockerfile for Next.js Web Frontend
 FROM node:20-alpine AS base
 
 WORKDIR /app
-COPY web/package*.json ./
-RUN npm install --omit=dev || true
 
+# Install dependencies including dev dependencies for Next.js build
+COPY web/package*.json ./
+RUN npm install
+
+# Copy application source and compile Next.js production bundle
 COPY web/ .
+RUN npm run build
+
 EXPOSE 3000
+ENV NODE_ENV=production
+ENV PORT=3000
+
 CMD ["npm", "run", "start"]

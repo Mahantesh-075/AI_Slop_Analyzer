@@ -167,6 +167,40 @@ Content-Type: application/json
 
 ---
 
+## GitHub Action & CI Quality Gate
+You can enforce slop and risk quality thresholds in your GitHub Actions workflows using the included action:
+
+```yaml
+- name: Run AI Slop Analyzer Gate
+  uses: ./
+  with:
+    target: '.'
+    target-type: 'repo'
+    max-slop-score: '25.0' # Fails build if score > 25 (Clean band)
+    sarif-file: 'slop-report.sarif'
+
+- name: Upload SARIF to GitHub Code Scanning
+  uses: github/codeql-action/upload-sarif@v3
+  if: always()
+  with:
+    sarif_file: 'slop-report.sarif'
+```
+
+Alternatively, run the standalone CLI locally:
+```bash
+python cli.py --target . --max-score 25.0 --sarif-file slop-report.sarif
+```
+
+---
+
+## SARIF 2.1.0 Export
+Findings are available in standard OASIS SARIF 2.1.0 format for GitHub Code Scanning and IDE linters:
+```http
+GET /api/scans/{scan_id}/sarif
+```
+
+---
+
 ## Progress & Roadmap
 
 - [x] **Phase 1: Project scaffold, Docker compose, config loading, database models and migrations, health endpoint, consent-gated scan creation endpoint, SSRF validator with unit tests.**
@@ -174,7 +208,14 @@ Content-Type: application/json
 - [x] **Phase 3: Isolated Git repo cloner (<= 500 MB), dependency manifest parsing, waste & bloat detector, repo hygiene checker, Semgrep/Gitleaks/OSV-Scanner subprocess adapters with 'not available' fallbacks, and end-to-end tests on bad fixture repo.**
 - [x] **Phase 4: Copy rules (AI vocab, em dash rate, chatbot leftovers, placeholder text, burstiness CV), UI rules (purple gradients, emoji nav, alt text, safe-area insets, blobs, contrast), code rules (generic names, console logs, empty catches, unused imports, hardcoded localhost, AI loops), human sample fixture benchmark, positive/negative tests for every rule, 104 passing tests at 90% coverage.**
 - [x] **Phase 5: Suggestions engine with senior prompting habits, full PRD Section 9 report polish, Next.js (TypeScript) & Tailwind web frontend, live status polling stepper, interactive findings accordion, dispute modal, Name That UI learning center, and 36-point compliance checklist tab.**
-- [ ] **Phase 6**: CI workflow, GitHub Action wrapper, SARIF export, dispute endpoint, final docs.
+- [x] **Phase 6: CI workflow (.github/workflows/ci.yml), GitHub Action wrapper (action.yml) and CLI gate (cli.py) that fails builds above a threshold, SARIF 2.1.0 export endpoint, dispute verification, and final documentation.**
+
+---
+
+## Prompt & PRD Alignment
+- **9 Scoring Categories & Weight Normalization:** As noted in ADR-001, PRD Section 7.8 allocated 5% to "Waste and Bloat" with Repo Hygiene included within it. Per the user prompt's specification of 9 distinct categories with Section 8 weights, the 5% was split equally into 2.5% for Waste and 2.5% for Hygiene, totaling 100%. All category maximum points and weights are cleanly externalized in `config/scoring.yaml`.
+- **Passive Analysis Strict Constraint:** Zero active exploit payloads or state mutations. All checks are static, passive, or header-based.
+- **SSRF Defense:** Strict HTTPS enforcement, DNS resolution before fetch, and complete exclusion of RFC 1918, loopbacks, link-local, and cloud metadata (`169.254.169.254`).
 
 ---
 
