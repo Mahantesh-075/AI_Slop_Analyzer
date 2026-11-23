@@ -1,0 +1,44 @@
+# Copy and Writing Slop Fix Templates
+# Traceable to PRD Section 7.6 and Section 10
+templates:
+  - id: "FIX-CPY-AI-VOCAB"
+    title: "Replace AI Vocabulary with Concrete Verbs"
+    what: "Replace generic AI buzzwords with concrete verbs, specific metrics, and customer outcomes."
+    why: "Buzzwords like 'delve', 'tapestry', and 'unlock the power of' signal low-effort AI generation and erode reader trust."
+    example: "Before: 'Unlock the power of our seamless solution to delve into data.' -> After: 'Export clean CSVs in two clicks.'"
+    effort: "XS"
+
+  - id: "FIX-CPY-CHATBOT-LEFTOVERS"
+    title: "Remove Chatbot Conversational Greetings"
+    what: "Remove conversational AI boilerplate and write direct, user-facing product copy."
+    why: "Leaving chatbot assistant greetings or meta-commentary in public code or UI reveals unreviewed AI copy pasting."
+    example: "Delete 'Certainly! Here is a breakdown:' and present the feature documentation directly."
+    effort: "XS"
+
+  - id: "FIX-CPY-PLACEHOLDER"
+    title: "Eliminate Placeholder Content in Production"
+    what: "Replace placeholder copy with genuine product information or remove the unfinished section."
+    why: "Placeholder text indicates an unfinished prototype that was shipped without basic QA."
+    example: "Replace 'Lorem ipsum dolor sit amet' or 'John Doe' with genuine user testimonials and product features."
+    effort: "XS"
+
+  - id: "FIX-CPY-EM-DASH"
+    title: "Balance Em Dash Usage"
+    what: "Replace repetitive em dashes with periods, commas, or parentheses to create natural sentence variety."
+    why: "Excessive em dash usage is a hallmark symptom of LLM generation that creates predictable, monotone pacing."
+    example: "Break hyphenated parenthetical clauses into distinct short sentences."
+    effort: "XS"
+
+  - id: "FIX-CPY-BURSTINESS"
+    title: "Vary Sentence Lengths and Rhythm"
+    what: "Vary sentence lengths: mix punchy 4-word sentences with longer 20-word explanatory sentences."
+    why: "Human writers vary sentence rhythm dramatically; uniform sentence lengths sound robotic and fatigue readers."
+    example: "Write one short sentence. Follow with a longer, more detailed explanation that draws the reader in."
+    effort: "S"
+
+  - id: "FIX-CPY-INFLATION"
+    title: "Tone Down Significance Inflation"
+    what: "Tone down grand claims to factual, demonstrable capabilities."
+    why: "Overblown phrases like 'revolutionizing' and 'pivotal moment' sound like generated fluff rather than a credible product."
+    example: "Before: 'A pivotal moment revolutionizing email.' -> After: 'Filter inbound newsletters automatically.'"
+    effort: "XS"

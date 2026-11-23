@@ -1,0 +1,23 @@
+# Cost and Abuse Fix Templates
+# Traceable to PRD Section 7.3 and Section 10
+templates:
+  - id: "FIX-CST-AI-LOOP"
+    title: "Batch and Concurrency-Limit AI API Calls"
+    what: "Batch prompts into a single API call, use a queue worker (Celery/BullMQ), or add rate-limited concurrency."
+    why: "Calling LLMs in unbounded loops can trigger unexpected API cost spikes and rate limit errors."
+    example: "Use Promise.allSettled with p-limit or enqueue jobs to a Redis-backed worker queue."
+    effort: "M"
+
+  - id: "FIX-CST-RATE-LIMIT"
+    title: "Add Rate Limiting to Sensitive Endpoints"
+    what: "Enforce strict IP and account rate limits on OTP/send-code endpoints with exponential backoff."
+    why: "Uncapped SMS and email endpoints allow abusers to run up thousands of dollars in carrier fees in minutes."
+    example: "app.post('/api/send-otp', rateLimit({ windowMs: 15 * 60 * 1000, max: 3 }), handler);"
+    effort: "S"
+
+  - id: "FIX-CST-UPLOAD-LIMIT"
+    title: "Set Maximum File Upload Limit"
+    what: "Configure strict file size ceilings and MIME-type validation on upload middleware."
+    why: "Unbounded uploads allow malicious actors to perform storage exhaustion and denial-of-service."
+    example: "const upload = multer({ limits: { fileSize: 5 * 1024 * 1024 } }); // 5MB ceiling"
+    effort: "XS"

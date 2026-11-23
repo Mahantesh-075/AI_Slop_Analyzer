@@ -172,7 +172,7 @@ Content-Type: application/json
 - [x] **Phase 1: Project scaffold, Docker compose, config loading, database models and migrations, health endpoint, consent-gated scan creation endpoint, SSRF validator with unit tests.**
 - [x] **Phase 2: URL fetcher and crawler (<=30 pages), robots.txt checker, security rule pack and fix templates, rule evaluator, PRD Section 8 scorer, 11-section Markdown report generator, and end-to-end golden-file test on bad fixture site.**
 - [x] **Phase 3: Isolated Git repo cloner (<= 500 MB), dependency manifest parsing, waste & bloat detector, repo hygiene checker, Semgrep/Gitleaks/OSV-Scanner subprocess adapters with 'not available' fallbacks, and end-to-end tests on bad fixture repo.**
-- [ ] **Phase 4**: Copy rules, UI rules, code rules, fixture benchmarks.
+- [x] **Phase 4: Copy rules (AI vocab, em dash rate, chatbot leftovers, placeholder text, burstiness CV), UI rules (purple gradients, emoji nav, alt text, safe-area insets, blobs, contrast), code rules (generic names, console logs, empty catches, unused imports, hardcoded localhost, AI loops), human sample fixture benchmark, positive/negative tests for every rule, 104 passing tests at 90% coverage.**
 - [ ] **Phase 5**: Suggestions engine, report polish, Next.js frontend, status polling, report preview and download.
 - [ ] **Phase 6**: CI workflow, GitHub Action wrapper, SARIF export, dispute endpoint, final docs.
 

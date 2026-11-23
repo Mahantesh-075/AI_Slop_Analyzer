@@ -1,0 +1,50 @@
+# Code and Hallucination Signals Rules
+# Traceable to PRD Section 7.7
+rules:
+  - id: "COD-001"
+    title: "Generic Function Name with No Domain Meaning"
+    category: "code"
+    severity: "low"
+    detector: "ast_check"
+    points: 1
+    prd_section: "7.7"
+    evidence_template: "Generic function definition '{evidence}'"
+    fix_template_id: "FIX-COD-GENERIC-NAME"
+    version: "1.0.0"
+    enabled: true
+
+  - id: "COD-002"
+    title: "Excessive Console Logs in Production Code"
+    category: "code"
+    severity: "low"
+    detector: "text_pattern"
+    points: 1
+    prd_section: "7.7"
+    evidence_template: "{evidence} console logging statement(s) detected in production file."
+    fix_template_id: "FIX-COD-CONSOLE-LOGS"
+    version: "1.0.0"
+    enabled: true
+
+  - id: "COD-003"
+    title: "Empty Catch Block Silently Swallowing Errors"
+    category: "code"
+    severity: "high"
+    detector: "ast_check"
+    points: 8
+    prd_section: "7.7"
+    evidence_template: "Empty catch block detected: '{evidence}'"
+    fix_template_id: "FIX-COD-EMPTY-CATCH"
+    version: "1.0.0"
+    enabled: true
+
+  - id: "COD-004"
+    title: "Unused Imports in Source File"
+    category: "code"
+    severity: "low"
+    detector: "ast_check"
+    points: 1
+    prd_section: "7.7"
+    evidence_template: "Unreferenced imports: {evidence}"
+    fix_template_id: "FIX-COD-UNUSED-IMPORTS"
+    version: "1.0.0"
+    enabled: true

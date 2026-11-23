@@ -1,0 +1,51 @@
+# UI and Visual Slop Fix Templates
+# Traceable to PRD Section 7.5 and Section 10
+templates:
+  - id: "FIX-UI-GRADIENT"
+    title: "Replace Generic Gradients with Solid Brand Palette"
+    what: "Define a cohesive 2-color brand palette from design tokens with solid, high-contrast headings."
+    why: "Generic purple-to-blue or pink gradient text is the most prominent aesthetic marker of uncustomized AI templates."
+    example: "Replace 'bg-gradient-to-r from-purple-600 to-blue-500 bg-clip-text text-transparent' with solid 'text-gray-900 dark:text-white'."
+    effort: "XS"
+
+  - id: "FIX-UI-EMOJI-NAV"
+    title: "Replace Emoji Navigation with Accessible SVG Icons"
+    what: "Replace emoji icons with consistent, accessible SVG icon sets (e.g. Lucide, Heroicons) with appropriate aria-labels."
+    why: "Emoji render inconsistently across operating systems and lack professional visual polish."
+    example: "Replace '<a href=\"/settings\">⚙️ Settings</a>' with Lucide icon '<Settings aria-hidden=\"true\" /> <span>Settings</span>'."
+    effort: "XS"
+
+  - id: "FIX-UI-ALT-TEXT"
+    title: "Add Descriptive Image Alt Attributes"
+    what: "Add concise, descriptive alt text to all informational images; mark decorative images with alt=\"\"."
+    why: "Missing alt attributes break accessibility for screen readers and violate WCAG 2.1 Success Criterion 1.1.1."
+    example: "<img src=\"/dashboard.png\" alt=\"Analytics dashboard showing monthly recurring revenue graph\" />"
+    effort: "S"
+
+  - id: "FIX-UI-SAFE-AREA"
+    title: "Support Mobile Viewport Safe Areas"
+    what: "Include viewport-fit=cover and apply padding: env(safe-area-inset-top|bottom) to avoid notched screen clipping."
+    why: "Modern mobile devices with home bars and sensor notches clip full-bleed fixed headers and bottom navigation bars."
+    example: "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1, viewport-fit=cover\" />"
+    effort: "XS"
+
+  - id: "FIX-UI-GLOWING-BLOBS"
+    title: "Replace Ambient Blobs with Clean Borders"
+    what: "Replace diffuse blur blobs with structured layout dividers, clear white space, or subtle 1px border cards."
+    why: "Overused ambient blur blobs are a clichéd design trope that causes GPU rendering lag on mobile devices."
+    example: "Remove 'rounded-full filter blur-3xl opacity-20' background layers."
+    effort: "XS"
+
+  - id: "FIX-UI-STAT-BANNER"
+    title: "Replace Fabricated Stats with Concrete Social Proof"
+    what: "Replace round claims with verified metrics, customer quotes, or remove the unverified banner."
+    why: "Generic round-number vanity metrics ('10,000+ Happy Customers') appear fabricated and undermine credibility."
+    example: "Replace '10,000+ Customers' with real testimonials or case study links."
+    effort: "S"
+
+  - id: "FIX-UI-CONTRAST"
+    title: "Ensure WCAG AA Color Contrast"
+    what: "Ensure text meets WCAG AA contrast ratio of at least 4.5:1 against its background (3:1 for large text)."
+    why: "Faint gray text on white backgrounds fails basic readability and WCAG AA accessibility standards."
+    example: "Change 'text-gray-300 bg-white' to 'text-gray-700 bg-white'."
+    effort: "XS"

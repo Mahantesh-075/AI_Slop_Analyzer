@@ -1,0 +1,38 @@
+# Cost and Abuse Exposure Rules
+# Traceable to PRD Section 7.3
+rules:
+  - id: "CST-001"
+    title: "AI or Paid API Call Inside Loop"
+    category: "cost_abuse"
+    severity: "high"
+    detector: "ast_check"
+    points: 8
+    prd_section: "7.3"
+    evidence_template: "Loop calling AI SDK detected around line {evidence}"
+    fix_template_id: "FIX-CST-AI-LOOP"
+    version: "1.0.0"
+    enabled: true
+
+  - id: "CST-002"
+    title: "Missing Rate Limiting on OTP / Send-Code Endpoints"
+    category: "cost_abuse"
+    severity: "high"
+    detector: "text_pattern"
+    points: 8
+    prd_section: "7.3"
+    evidence_template: "Sensitive endpoint lacks rate limiting middleware: '{evidence}'"
+    fix_template_id: "FIX-CST-RATE-LIMIT"
+    version: "1.0.0"
+    enabled: true
+
+  - id: "CST-003"
+    title: "File Upload Endpoint Without Size Limit"
+    category: "cost_abuse"
+    severity: "medium"
+    detector: "text_pattern"
+    points: 4
+    prd_section: "7.3"
+    evidence_template: "File upload handler has no max file size constraints: '{evidence}'"
+    fix_template_id: "FIX-CST-UPLOAD-LIMIT"
+    version: "1.0.0"
+    enabled: true

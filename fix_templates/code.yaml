@@ -1,0 +1,30 @@
+# Code and Hallucination Signals Fix Templates
+# Traceable to PRD Section 7.7 and Section 10
+templates:
+  - id: "FIX-COD-GENERIC-NAME"
+    title: "Rename Function to Domain Action"
+    what: "Rename function to a clear domain verb (e.g. calculateInvoiceTotal, syncCustomerRecord)."
+    why: "Vague names like 'handleData' or 'processItem' obscure business logic and signal low-effort generation."
+    example: "Replace 'function handleData(input)' with 'function parseStripeWebhookEvent(payload)'."
+    effort: "XS"
+
+  - id: "FIX-COD-CONSOLE-LOGS"
+    title: "Strip Console Logs in Production"
+    what: "Replace console.log with structured logging library (e.g. pino, winston, structlog) or strip in build step."
+    why: "Unstripped console logs leak memory, slow down client rendering, and expose internal data structures."
+    example: "Configure Vite / esbuild / Webpack to drop console.log in production builds."
+    effort: "XS"
+
+  - id: "FIX-COD-EMPTY-CATCH"
+    title: "Handle or Explicitly Log Caught Exceptions"
+    what: "Log errors with context, surface user-friendly recovery messages, or rethrow."
+    why: "Silently swallowing exceptions creates hidden failures, corrupted state, and untraceable production bugs."
+    example: "catch (err) { logger.error('Failed to process payment', { error: err }); throw new PaymentError(err); }"
+    effort: "XS"
+
+  - id: "FIX-COD-UNUSED-IMPORTS"
+    title: "Clean Up Unused Imports"
+    what: "Remove unreferenced imports or run an automated linter (ruff / autoflake / eslint)."
+    why: "Unused imports bloat namespace, increase startup time, and confuse maintainers."
+    example: "Run 'ruff check --fix' or remove unused import statements."
+    effort: "XS"

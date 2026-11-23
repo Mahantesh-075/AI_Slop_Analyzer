@@ -1,0 +1,74 @@
+# Copy and Writing Slop Rules
+# Traceable to PRD Section 7.6
+rules:
+  - id: "CPY-001"
+    title: "AI-Favored Vocabulary and Buzzwords"
+    category: "copy"
+    severity: "medium"
+    detector: "text_pattern"
+    points: 4
+    prd_section: "7.6"
+    evidence_template: "Triggered words: {evidence}"
+    fix_template_id: "FIX-CPY-AI-VOCAB"
+    version: "1.0.0"
+    enabled: true
+
+  - id: "CPY-002"
+    title: "Chatbot Conversational Leftovers"
+    category: "copy"
+    severity: "high"
+    detector: "text_pattern"
+    points: 8
+    prd_section: "7.6"
+    evidence_template: "Chatbot conversational text found: '{evidence}'"
+    fix_template_id: "FIX-CPY-CHATBOT-LEFTOVERS"
+    version: "1.0.0"
+    enabled: true
+
+  - id: "CPY-003"
+    title: "Placeholder Content Left in Production"
+    category: "copy"
+    severity: "medium"
+    detector: "text_pattern"
+    points: 4
+    prd_section: "7.6"
+    evidence_template: "Placeholder text detected: '{evidence}'"
+    fix_template_id: "FIX-CPY-PLACEHOLDER"
+    version: "1.0.0"
+    enabled: true
+
+  - id: "CPY-004"
+    title: "High Em Dash Rate (Machine Cadence)"
+    category: "copy"
+    severity: "low"
+    detector: "text_pattern"
+    points: 1
+    prd_section: "7.6"
+    evidence_template: "Em dash density exceeds natural human baseline: {evidence}"
+    fix_template_id: "FIX-CPY-EM-DASH"
+    version: "1.0.0"
+    enabled: true
+
+  - id: "CPY-005"
+    title: "Monotonous Sentence Rhythm (Low Burstiness)"
+    category: "copy"
+    severity: "low"
+    detector: "text_pattern"
+    points: 1
+    prd_section: "7.6"
+    evidence_template: "Sentence burstiness coefficient CV < 0.20: {evidence}"
+    fix_template_id: "FIX-CPY-BURSTINESS"
+    version: "1.0.0"
+    enabled: true
+
+  - id: "CPY-006"
+    title: "Significance Inflation Copy"
+    category: "copy"
+    severity: "low"
+    detector: "text_pattern"
+    points: 1
+    prd_section: "7.6"
+    evidence_template: "Hyperbolic claims detected: '{evidence}'"
+    fix_template_id: "FIX-CPY-INFLATION"
+    version: "1.0.0"
+    enabled: true

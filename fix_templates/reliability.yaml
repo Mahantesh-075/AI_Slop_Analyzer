@@ -1,0 +1,30 @@
+# Reliability Fix Templates
+# Traceable to PRD Section 7.2 and Section 10
+templates:
+  - id: "FIX-REL-DB-POOL"
+    title: "Use Database Connection Pooling"
+    what: "Initialize a shared connection pool (e.g. PgBouncer, SQLAlchemy pool) outside request handlers."
+    why: "Creating fresh DB connections per request quickly exhausts connection limits and causes 500 errors under load."
+    example: "const pool = new Pool({ max: 20 }); // export and reuse across queries"
+    effort: "S"
+
+  - id: "FIX-REL-ERROR-BOUNDARY"
+    title: "Add Root Error Boundary"
+    what: "Implement error.tsx (Next.js) or React ErrorBoundary to prevent whole-page crashes."
+    why: "Without error boundaries, any uncaught component rendering error displays a white screen of death."
+    example: "'use client'; export default function Error({ error, reset }) { return <ErrorFallback onRetry={reset} />; }"
+    effort: "S"
+
+  - id: "FIX-REL-LOCALHOST"
+    title: "Extract Hardcoded Localhost to Environment Variable"
+    what: "Move service URLs to environment variables (e.g. NEXT_PUBLIC_API_URL, process.env.API_BASE)."
+    why: "Hardcoded localhost URLs cause deployed staging/production builds to fail immediately when called by real users."
+    example: "const apiUrl = process.env.NEXT_PUBLIC_API_URL || 'https://api.example.com';"
+    effort: "XS"
+
+  - id: "FIX-REL-SOURCE-MAP"
+    title: "Disable Public Source Map Emission"
+    what: "Disable source maps in production build configuration (productionSourceMap: false)."
+    why: "Exposing full source maps lets attackers inspect original unminified code, internal APIs, and comments."
+    example: "export default defineConfig({ build: { sourcemap: false } });"
+    effort: "XS"

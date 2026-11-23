@@ -1,0 +1,30 @@
+# Legal Fix Templates
+# Traceable to PRD Section 7.4, Section 10, and Vibe Checklist
+templates:
+  - id: "FIX-LEG-PRIVACY"
+    title: "Publish Compliant Privacy Policy"
+    what: "Draft a clear Privacy Policy detailing data collection, sub-processors, and user rights, and link it in the footer."
+    why: "Operating without a privacy policy violates GDPR, CCPA, and App Store review requirements."
+    example: "Create /privacy page linking data processing, retention periods, and contact details."
+    effort: "S"
+
+  - id: "FIX-LEG-TERMS"
+    title: "Publish Terms of Service"
+    what: "Add a Terms of Service page establishing acceptable use, billing rules, and dispute resolution."
+    why: "Clear terms protect your project from liability and are required by payment processors like Stripe."
+    example: "Link Terms of Service in signup flow with mandatory acceptance checkbox."
+    effort: "S"
+
+  - id: "FIX-LEG-COOKIE-BANNER"
+    title: "Install Cookie Consent Banner"
+    what: "Block non-essential tracking cookies until explicit user consent is granted."
+    why: "Loading analytics trackers without consent violates EU ePrivacy and GDPR rules."
+    example: "Install a consent manager (e.g. Klaro, CookieYes) that gates gtag() / posthog.init()."
+    effort: "S"
+
+  - id: "FIX-LEG-FAKE-TIMER"
+    title: "Remove Manipulative Countdown Urgency"
+    what: "Remove artificial urgency countdowns and replace with transparent pricing terms."
+    why: "Fake timers that reset on page reload violate FTC and EU consumer protection dark pattern regulations."
+    example: "State actual promotion end dates or remove false urgency countdown tickers."
+    effort: "XS"

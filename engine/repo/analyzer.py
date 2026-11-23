@@ -1,4 +1,5 @@
 import os
+import re
 from pathlib import Path
 from typing import List, Dict, Any, Optional
 from pydantic import BaseModel, Field
@@ -7,6 +8,9 @@ from engine.evaluator import EvaluatedFinding, RuleEvaluator
 from engine.repo.manifest_parser import ManifestParser
 from engine.repo.waste_detector import WasteDetector
 from engine.repo.hygiene_detector import HygieneDetector
+from engine.code.code_detector import CodeDetector
+from engine.ui.ui_detector import UIDetector
+from engine.copy.copy_detector import CopyDetector
 from engine.adapters import SemgrepAdapter, GitleaksAdapter, OSVScannerAdapter
 
 
@@ -25,6 +29,9 @@ class RepoAnalyzer:
         self.semgrep = SemgrepAdapter()
         self.gitleaks = GitleaksAdapter()
         self.osv = OSVScannerAdapter()
+        self.code_detector = CodeDetector()
+        self.ui_detector = UIDetector()
+        self.copy_detector = CopyDetector()
 
     def analyze(self, repo_path: Path) -> RepoAnalysisResult:
         findings: List[EvaluatedFinding] = []
@@ -32,7 +39,8 @@ class RepoAnalyzer:
         # Count total files
         all_files: List[str] = []
         for root, dirs, files in os.walk(repo_path):
-            if ".git" in root.split(os.sep) or "node_modules" in root.split(os.sep):
+            parts = root.split(os.sep)
+            if ".git" in parts or "node_modules" in parts or ".venv" in parts or "__pycache__" in parts:
                 continue
             for f in files:
                 all_files.append(os.path.join(root, f))
@@ -63,11 +71,6 @@ class RepoAnalyzer:
         # 2. Waste & Stray Artifact Detection
         waste_detector = WasteDetector(repo_path)
         waste_items = waste_detector.scan_waste_files()
-
-        type_to_rule = {
-            "committed_node_modules": ("WST-001", "Committed node_modules Directory in Git", "high", 8, "FIX-WST-NODEMODULES"),
-            "stray_file": ("WST-002", "Stray OS Artifact File", "low", 1, "FIX-WST-STRAY")
-        }
 
         for item in waste_items:
             path_val = item["path"]
@@ -267,7 +270,89 @@ class RepoAnalyzer:
                 fix_template_id="FIX-HYG-AGENTCFG"
             ))
 
-        # 4. External Security Tool Subprocesses
+        # 4. Source File Inspections (Code, UI, Copy)
+        has_privacy_file = False
+        has_terms_file = False
+
+        for fpath in all_files:
+            rel_path = os.path.relpath(fpath, repo_path).replace("\\", "/")
+            fname_lower = os.path.basename(fpath).lower()
+
+            if "privacy" in fname_lower:
+                has_privacy_file = True
+            if "terms" in fname_lower:
+                has_terms_file = True
+
+            # Skip large files > 1 MB or non-text files
+            try:
+                if os.path.getsize(fpath) > 1024 * 1024:
+                    continue
+                with open(fpath, "r", encoding="utf-8", errors="ignore") as f:
+                    content = f.read()
+            except Exception:
+                continue
+
+            # 4a. Code inspection on source files
+            if fpath.endswith((".py", ".js", ".jsx", ".ts", ".tsx")):
+                code_findings = self.code_detector.scan_file(rel_path, content)
+                for cf in code_findings:
+                    template = self.evaluator.fix_templates.get(cf.fix_template_id)
+                    findings.append(EvaluatedFinding(
+                        rule_id=cf.rule_id,
+                        title=cf.title,
+                        category=cf.category,
+                        severity=cf.severity,
+                        points=cf.points,
+                        location=cf.location,
+                        evidence=cf.evidence,
+                        why_it_matters=template.why if template else cf.why_it_matters,
+                        suggested_fix=template.what if template else cf.suggested_fix,
+                        fix_example=template.example if template else cf.fix_example,
+                        fix_effort=template.effort if template else cf.fix_effort,
+                        fix_template_id=cf.fix_template_id
+                    ))
+
+            # 4b. UI inspection on frontend components
+            if fpath.endswith((".jsx", ".tsx", ".vue", ".html")):
+                ui_findings = self.ui_detector.scan_html(content, rel_path)
+                for uf in ui_findings:
+                    template = self.evaluator.fix_templates.get(uf.fix_template_id)
+                    findings.append(EvaluatedFinding(
+                        rule_id=uf.rule_id,
+                        title=uf.title,
+                        category="ui",
+                        severity=uf.severity,
+                        points=uf.points,
+                        location=uf.location,
+                        evidence=uf.evidence,
+                        why_it_matters=template.why if template else uf.why_it_matters,
+                        suggested_fix=template.what if template else uf.suggested_fix,
+                        fix_example=template.example if template else uf.fix_example,
+                        fix_effort=template.effort if template else uf.fix_effort,
+                        fix_template_id=uf.fix_template_id
+                    ))
+
+            # 4c. Copy inspection on documentation and templates
+            if fpath.endswith((".md", ".txt", ".html")):
+                copy_findings = self.copy_detector.scan_text(content, rel_path)
+                for cpy in copy_findings:
+                    template = self.evaluator.fix_templates.get(cpy.fix_template_id)
+                    findings.append(EvaluatedFinding(
+                        rule_id=cpy.rule_id,
+                        title=cpy.title,
+                        category="copy",
+                        severity=cpy.severity,
+                        points=cpy.points,
+                        location=cpy.location,
+                        evidence=cpy.evidence,
+                        why_it_matters=template.why if template else cpy.why_it_matters,
+                        suggested_fix=template.what if template else cpy.suggested_fix,
+                        fix_example=template.example if template else cpy.fix_example,
+                        fix_effort=template.effort if template else cpy.fix_effort,
+                        fix_template_id=cpy.fix_template_id
+                    ))
+
+        # 5. External Security Tool Subprocesses
         tool_statuses = {
             "semgrep": self.semgrep.status,
             "gitleaks": self.gitleaks.status,

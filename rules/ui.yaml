@@ -1,0 +1,86 @@
+# UI and Visual Slop Rules
+# Traceable to PRD Section 7.5
+rules:
+  - id: "UI-001"
+    title: "Purple-to-Blue / Pink Gradient Hero and Text"
+    category: "ui"
+    severity: "medium"
+    detector: "text_pattern"
+    points: 4
+    prd_section: "7.5"
+    evidence_template: "Gradient style detected: '{evidence}'"
+    fix_template_id: "FIX-UI-GRADIENT"
+    version: "1.0.0"
+    enabled: true
+
+  - id: "UI-002"
+    title: "Emoji Used as Primary Navigation Icons"
+    category: "ui"
+    severity: "low"
+    detector: "dom_selector"
+    points: 1
+    prd_section: "7.5"
+    evidence_template: "Found emoji navigation icons: {evidence}"
+    fix_template_id: "FIX-UI-EMOJI-NAV"
+    version: "1.0.0"
+    enabled: true
+
+  - id: "UI-003"
+    title: "Missing or Generic Image Alt Text"
+    category: "ui"
+    severity: "medium"
+    detector: "dom_selector"
+    points: 4
+    prd_section: "7.5"
+    evidence_template: "Images missing descriptive alt text: {evidence}"
+    fix_template_id: "FIX-UI-ALT-TEXT"
+    version: "1.0.0"
+    enabled: true
+
+  - id: "UI-004"
+    title: "Missing Mobile Safe-Area Inset Handling"
+    category: "ui"
+    severity: "low"
+    detector: "dom_selector"
+    points: 1
+    prd_section: "7.5"
+    evidence_template: "Viewport meta lacks viewport-fit=cover: '{evidence}'"
+    fix_template_id: "FIX-UI-SAFE-AREA"
+    version: "1.0.0"
+    enabled: true
+
+  - id: "UI-005"
+    title: "Glowing Background Blobs and Unanchored Pill Badges"
+    category: "ui"
+    severity: "low"
+    detector: "text_pattern"
+    points: 1
+    prd_section: "7.5"
+    evidence_template: "Glowing blur element detected: '{evidence}'"
+    fix_template_id: "FIX-UI-GLOWING-BLOBS"
+    version: "1.0.0"
+    enabled: true
+
+  - id: "UI-006"
+    title: "Unsubstantiated Round-Number Stat Banner"
+    category: "ui"
+    severity: "medium"
+    detector: "text_pattern"
+    points: 4
+    prd_section: "7.5"
+    evidence_template: "Unverified stat claim: '{evidence}'"
+    fix_template_id: "FIX-UI-STAT-BANNER"
+    version: "1.0.0"
+    enabled: true
+
+  - id: "UI-007"
+    title: "Low Color Contrast / Inaccessible Text"
+    category: "ui"
+    severity: "medium"
+    detector: "text_pattern"
+    points: 4
+    prd_section: "7.5"
+    evidence_template: "Low contrast style detected: '{evidence}'"
+    fix_template_id: "FIX-UI-CONTRAST"
+    version: "1.0.0"
+    enabled: true

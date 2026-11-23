@@ -1,0 +1,50 @@
+# Reliability and Crash Risk Rules
+# Traceable to PRD Section 7.2
+rules:
+  - id: "REL-001"
+    title: "Per-Request Database Connection (Missing Pool)"
+    category: "reliability"
+    severity: "high"
+    detector: "text_pattern"
+    points: 8
+    prd_section: "7.2"
+    evidence_template: "Connection instantiated inside request handler: '{evidence}'"
+    fix_template_id: "FIX-REL-DB-POOL"
+    version: "1.0.0"
+    enabled: true
+
+  - id: "REL-002"
+    title: "Missing Error Boundary or Crash Handler"
+    category: "reliability"
+    severity: "medium"
+    detector: "file_presence"
+    points: 4
+    prd_section: "7.2"
+    evidence_template: "Missing error.tsx or ErrorBoundary in frontend application."
+    fix_template_id: "FIX-REL-ERROR-BOUNDARY"
+    version: "1.0.0"
+    enabled: true
+
+  - id: "REL-003"
+    title: "Hardcoded Localhost URL in Production File"
+    category: "reliability"
+    severity: "high"
+    detector: "text_pattern"
+    points: 8
+    prd_section: "7.2"
+    evidence_template: "Hardcoded loopback address: '{evidence}'"
+    fix_template_id: "FIX-REL-LOCALHOST"
+    version: "1.0.0"
+    enabled: true
+
+  - id: "REL-004"
+    title: "Exposed Source Map in Production"
+    category: "reliability"
+    severity: "medium"
+    detector: "file_presence"
+    points: 4
+    prd_section: "7.2"
+    evidence_template: "Source map file (.map) exposed in production assets."
+    fix_template_id: "FIX-REL-SOURCE-MAP"
+    version: "1.0.0"
+    enabled: true

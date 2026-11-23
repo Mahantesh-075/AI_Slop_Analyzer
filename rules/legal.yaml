@@ -1,0 +1,50 @@
+# Legal and Store Readiness Rules
+# Traceable to PRD Section 7.4 and Vibe Checklist
+rules:
+  - id: "LEG-001"
+    title: "Missing Privacy Policy"
+    category: "legal"
+    severity: "high"
+    detector: "dom_selector"
+    points: 8
+    prd_section: "7.4"
+    evidence_template: "No link to Privacy Policy found across crawled navigation or repository."
+    fix_template_id: "FIX-LEG-PRIVACY"
+    version: "1.0.0"
+    enabled: true
+
+  - id: "LEG-002"
+    title: "Missing Terms of Service"
+    category: "legal"
+    severity: "high"
+    detector: "dom_selector"
+    points: 8
+    prd_section: "7.4"
+    evidence_template: "No link to Terms of Service found across crawled navigation or repository."
+    fix_template_id: "FIX-LEG-TERMS"
+    version: "1.0.0"
+    enabled: true
+
+  - id: "LEG-003"
+    title: "Missing Cookie Consent Banner with Active Tracking"
+    category: "legal"
+    severity: "medium"
+    detector: "dom_selector"
+    points: 4
+    prd_section: "7.4"
+    evidence_template: "Tracking scripts loaded without cookie consent banner: '{evidence}'"
+    fix_template_id: "FIX-LEG-COOKIE-BANNER"
+    version: "1.0.0"
+    enabled: true
+
+  - id: "LEG-004"
+    title: "Manipulative Urgency / Fake Countdown Timer"
+    category: "legal"
+    severity: "medium"
+    detector: "text_pattern"
+    points: 4
+    prd_section: "7.4"
+    evidence_template: "Artificial urgency dark pattern detected: '{evidence}'"
+    fix_template_id: "FIX-LEG-FAKE-TIMER"
+    version: "1.0.0"
+    enabled: true

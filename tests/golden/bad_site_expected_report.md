@@ -10,7 +10,7 @@
 
 ## 1. Executive Summary
 
-- **AI Slop Score:** **25.0 / 100**
+- **AI Slop Score:** **30.0 / 100**
 - **Classification Band:** **Light slop** — *Some generated patterns, fixable in a day.*
 - **Audit Confidence:** **High** (100.0% target reachability)
 
@@ -28,13 +28,13 @@
 | **Security** | 104 / 60 | 100.0 | 25.0% | 25.0 pts | 11 |
 | **Reliability and Crash Risk** | 0 / 50 | 0.0 | 20.0% | 0.0 pts | 0 |
 | **Cost and Abuse Exposure** | 0 / 30 | 0.0 | 10.0% | 0.0 pts | 0 |
-| **Legal and Store Readiness** | 0 / 40 | 0.0 | 10.0% | 0.0 pts | 0 |
+| **Legal and Store Readiness** | 16 / 40 | 40.0 | 10.0% | 4.0 pts | 2 |
 | **UI and Visual Slop** | 0 / 40 | 0.0 | 10.0% | 0.0 pts | 0 |
-| **Copy and Writing Slop** | 0 / 40 | 0.0 | 10.0% | 0.0 pts | 0 |
+| **Copy and Writing Slop** | 4 / 40 | 10.0 | 10.0% | 1.0 pts | 1 |
 | **Code and Hallucination Signals** | 0 / 40 | 0.0 | 10.0% | 0.0 pts | 0 |
 | **Waste and Bloat** | 0 / 25 | 0.0 | 2.5% | 0.0 pts | 0 |
 | **Repo Hygiene** | 0 / 25 | 0.0 | 2.5% | 0.0 pts | 0 |
-| **Total** | — | — | **100%** | **25.0 pts** | **11** |
+| **Total** | — | — | **100%** | **30.0 pts** | **14** |
 
 ---
 
@@ -144,6 +144,26 @@ env:
 
 ```
 
+### [LEG-001] Missing Privacy Policy
+- **Severity:** `HIGH` | **Category:** Legal | **Effort:** S
+- **Location:** `https://bad-vibe-demo.com`
+- **Evidence:** `No link to Privacy Policy found across crawled navigation or footer.`
+- **Why it matters:** Operating without a privacy policy violates GDPR, CCPA, and App Store review requirements.
+- **Senior-level fix:** Draft a clear Privacy Policy detailing data collection, sub-processors, and user rights, and link it in the footer.
+```text
+Create /privacy page linking data processing, retention periods, and contact details.
+```
+
+### [LEG-002] Missing Terms of Service
+- **Severity:** `HIGH` | **Category:** Legal | **Effort:** S
+- **Location:** `https://bad-vibe-demo.com`
+- **Evidence:** `No link to Terms of Service found across crawled navigation or footer.`
+- **Why it matters:** Clear terms protect your project from liability and are required by payment processors like Stripe.
+- **Senior-level fix:** Add a Terms of Service page establishing acceptable use, billing rules, and dispute resolution.
+```text
+Link Terms of Service in signup flow with mandatory acceptance checkbox.
+```
+
 
 ---
 
@@ -155,6 +175,7 @@ env:
 | `SEC-006` | Missing X-Content-Type-Options Header | `low` | security | `https://bad-vibe-demo.com` | XS |
 | `SEC-011` | Overly Permissive Wildcard CORS Header | `medium` | security | `https://bad-vibe-demo.com` | XS |
 | `SEC-012` | Exposed JavaScript Source Maps in Production | `medium` | security | `https://bad-vibe-demo.com/app.js` | XS |
+| `CPY-001` | AI-Favored Vocabulary and Buzzwords | `medium` | copy | `https://bad-vibe-demo.com` | XS |
 
 ---
 
@@ -172,7 +193,9 @@ env:
 
 ## 7. Copy & UI Slop Examples
 
-*No visual gradient slop, chatbot leftovers, or placeholder copy identified.*
+- **Element:** `https://bad-vibe-demo.com`
+- **Observed Slop:** `Triggered words: Unlock the power of, seamless`
+- **Suggested Polish:** Replace generic AI buzzwords with concrete verbs, specific metrics, and customer outcomes.
 
 ---
 
@@ -188,12 +211,15 @@ env:
 ### Fix This Week (Operational & Stability Hardening)
 1. **[SEC-003] Missing Content-Security-Policy (CSP) Header**: Define explicit source directives for scripts, styles, fonts, and API connections. (Effort: M)
 2. **[SEC-004] Missing Strict-Transport-Security (HSTS) Header**: Send the Strict-Transport-Security header with a minimum 1-year max-age and includeSubDomains. (Effort: XS)
+3. **[LEG-001] Missing Privacy Policy**: Draft a clear Privacy Policy detailing data collection, sub-processors, and user rights, and link it in the footer. (Effort: S)
+4. **[LEG-002] Missing Terms of Service**: Add a Terms of Service page establishing acceptable use, billing rules, and dispute resolution. (Effort: S)
 
 ### Polish & Best Practices
 1. **[SEC-005] Missing X-Frame-Options (Clickjacking Defense) Header**: Set X-Frame-Options to DENY or SAMEORIGIN across all page responses. (Effort: XS)
 2. **[SEC-006] Missing X-Content-Type-Options Header**: Send X-Content-Type-Options: nosniff on all responses. (Effort: XS)
 3. **[SEC-011] Overly Permissive Wildcard CORS Header**: Replace wildcard * with an explicit whitelist of trusted frontend domains. (Effort: XS)
 4. **[SEC-012] Exposed JavaScript Source Maps in Production**: Set production build configuration to omit .map files or upload them privately to error-monitoring tools. (Effort: XS)
+5. **[CPY-001] AI-Favored Vocabulary and Buzzwords**: Replace generic AI buzzwords with concrete verbs, specific metrics, and customer outcomes. (Effort: XS)
 
 ---
 
