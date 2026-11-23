@@ -18,6 +18,7 @@ router = APIRouter(tags=["scans"])
 
 # Global scan runner instance
 scan_engine = ScanExecutionEngine()
+SEVERITY_POINTS = {"critical": 15, "high": 8, "medium": 4, "low": 1}
 
 
 def execute_scan(scan_id: str, target: str, target_type: str, db: Session):
@@ -160,7 +161,7 @@ def download_markdown_report(scan_id: str, db: Session = Depends(get_db)):
                 title=f.rule_id,
                 category=f.category,
                 severity=f.severity,
-                points=15 if f.severity == "critical" else (8 if f.severity == "high" else 4),
+                points=SEVERITY_POINTS.get(f.severity.lower(), 1),
                 location=f.location,
                 evidence=f.evidence,
                 why_it_matters=f.why_it_matters or "",
@@ -209,7 +210,7 @@ def download_sarif_report(scan_id: str, db: Session = Depends(get_db)):
             title=f.rule_id,
             category=f.category,
             severity=f.severity,
-            points=15 if f.severity == "critical" else (8 if f.severity == "high" else 4),
+            points=SEVERITY_POINTS.get(f.severity.lower(), 1),
             location=f.location,
             evidence=f.evidence,
             why_it_matters=f.why_it_matters or "",

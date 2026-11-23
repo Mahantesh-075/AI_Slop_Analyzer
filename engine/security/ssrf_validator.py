@@ -137,7 +137,7 @@ def validate_url_safety(url: str, allowed_schemes: Optional[List[str]] = None) -
     if lower_host.endswith((".localhost", ".local", ".internal", ".lan")):
         return False, f"Hostname '{hostname}' resolves to an internal local domain.", []
 
-    # Check if hostname is already a direct IP literal
+    # Check if hostname is already a direct IP literal or integer/hex representation
     try:
         ip_obj = ipaddress.ip_address(lower_host)
         disallowed, reason = is_ip_disallowed(ip_obj)
@@ -145,6 +145,26 @@ def validate_url_safety(url: str, allowed_schemes: Optional[List[str]] = None) -
             return False, reason, [str(ip_obj)]
         return True, None, [str(ip_obj)]
     except ValueError:
+        # Check integer or hex IP representation (e.g. 2130706433 or 0x7f000001)
+        try:
+            if lower_host.isdigit():
+                val = int(lower_host)
+                if 0 <= val <= 0xFFFFFFFF:
+                    ip_obj = ipaddress.IPv4Address(val)
+                    disallowed, reason = is_ip_disallowed(ip_obj)
+                    if disallowed:
+                        return False, reason, [str(ip_obj)]
+                    return True, None, [str(ip_obj)]
+            elif lower_host.startswith("0x"):
+                val = int(lower_host, 16)
+                if 0 <= val <= 0xFFFFFFFF:
+                    ip_obj = ipaddress.IPv4Address(val)
+                    disallowed, reason = is_ip_disallowed(ip_obj)
+                    if disallowed:
+                        return False, reason, [str(ip_obj)]
+                    return True, None, [str(ip_obj)]
+        except Exception:
+            pass
         # Hostname is a domain, proceed to DNS resolution
         pass
 
