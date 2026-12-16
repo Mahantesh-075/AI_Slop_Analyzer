@@ -94,16 +94,48 @@ class TestConcurrencyStress:
             for sc in res_tuple:
                 assert sc in (200, 201)
 
-    def test_rapid_pagination_stress(self, client):
-        """Stress test scan listing pagination under rapid queries."""
-        def fetch_page(page: int):
-            res = client.get(f"/api/scans?limit=5&offset={page * 5}")
-            return res.status_code, len(res.json())
+    def test_rapid_pagination_stress(self, tmp_path):
+        """Stress test scan listing pagination under rapid concurrent queries with per-request sessions."""
+        from fastapi.testclient import TestClient
+        from sqlalchemy import create_engine
+        from sqlalchemy.orm import sessionmaker
+        from api.main import app
+        from db.base import Base
+        from db.session import get_db
 
-        with concurrent.futures.ThreadPoolExecutor(max_workers=5) as executor:
-            futures = [executor.submit(fetch_page, i) for i in range(10)]
-            results = [f.result() for f in concurrent.futures.as_completed(futures)]
+        db_file = tmp_path / "stress_pagination.db"
+        stress_engine = create_engine(
+            f"sqlite:///{db_file}",
+            connect_args={"check_same_thread": False},
+        )
+        Base.metadata.create_all(bind=stress_engine)
+        StressSessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=stress_engine)
 
-        for sc, length in results:
-            assert sc == 200
-            assert length >= 0
+        def override_per_request_db():
+            session = StressSessionLocal()
+            try:
+                yield session
+            finally:
+                session.close()
+
+        prev_override = app.dependency_overrides.get(get_db)
+        app.dependency_overrides[get_db] = override_per_request_db
+        try:
+            with TestClient(app) as local_client:
+                def fetch_page(page: int):
+                    res = local_client.get(f"/api/scans?limit=5&offset={page * 5}")
+                    return res.status_code, len(res.json())
+
+                with concurrent.futures.ThreadPoolExecutor(max_workers=5) as executor:
+                    futures = [executor.submit(fetch_page, i) for i in range(10)]
+                    results = [f.result() for f in concurrent.futures.as_completed(futures)]
+
+                for sc, length in results:
+                    assert sc == 200
+                    assert length >= 0
+        finally:
+            if prev_override is not None:
+                app.dependency_overrides[get_db] = prev_override
+            else:
+                app.dependency_overrides.pop(get_db, None)
+            stress_engine.dispose()
