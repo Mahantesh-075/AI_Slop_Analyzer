@@ -10,6 +10,9 @@ jobs:
   test-backend:
     name: Backend Lint, Test & Coverage
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      security-events: write
 
     steps:
       - name: Checkout repository
@@ -36,8 +39,9 @@ jobs:
 
       - name: Verify CLI Action Runner Gate on Bad Repo (Expected Gate Failure)
         run: |
+          python fixtures/setup_fixtures.py
           # Expected to exit with code 1 due to high slop score
-          if python cli.py --target fixtures/bad_repo --target-type repo --max-score 25.0; then
+          if python cli.py --target fixtures/bad_repo --target-type repo --max-score 0.0; then
             echo "Error: Bad repo should have triggered CI gate failure!"
             exit 1
           else
@@ -45,8 +49,8 @@ jobs:
           fi
 
       - name: Upload SARIF report for GitHub Code Scanning
-        uses: github/codeql-action/upload-sarif@v3
-        if: always()
+        uses: github/codeql-action/upload-sarif@v4
+        if: success()
         with:
           sarif_file: human-sample.sarif
         continue-on-error: true

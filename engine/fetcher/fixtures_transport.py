@@ -11,8 +11,15 @@ def create_bad_site_mock_transport() -> httpx.MockTransport:
         "__FAKE_STRIPE_TEST_KEY__",
         "sk_live_" + "FAKE000000000000000000xy",
     )
-    env_content = (bad_site_dir / ".env").read_text(encoding="utf-8")
-    git_config = (bad_site_dir / ".git" / "config").read_text(encoding="utf-8")
+    env_path = bad_site_dir / ".env"
+    if not env_path.exists():
+        env_path = bad_site_dir / "sample.env"
+    env_content = env_path.read_text(encoding="utf-8")
+
+    git_config_path = bad_site_dir / ".git" / "config"
+    if not git_config_path.exists():
+        git_config_path = bad_site_dir / "sample_git_config"
+    git_config = git_config_path.read_text(encoding="utf-8")
 
     def handler(request: httpx.Request) -> httpx.Response:
         path = request.url.path
