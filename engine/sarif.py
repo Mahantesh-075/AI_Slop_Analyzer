@@ -85,7 +85,7 @@ def generate_sarif_report(findings: List[EvaluatedFinding], scan_target: str) ->
                     "driver": {
                         "name": "AI Slop Analyzer",
                         "version": settings.APP_VERSION,
-                        "informationUri": "https://github.com/ai-slop-analyzer/ai-slop-analyzer",
+                        "informationUri": "https://github.com/Mahantesh-075/AI_Slop_Analyzer",
                         "rules": list(rules_dict.values())
                     }
                 },

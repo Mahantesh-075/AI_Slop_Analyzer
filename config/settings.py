@@ -30,7 +30,7 @@ class Settings(BaseSettings):
     REPO_MAX_MB: int = 500
     FETCH_TIMEOUT_SECONDS: int = 15
     ALLOWED_SCHEMES: List[str] = ["https"]
-    USER_AGENT: str = "AISlopAnalyzer/1.0 (+https://github.com/ai-slop-analyzer; passive-security-audit)"
+    USER_AGENT: str = "AISlopAnalyzer/1.0 (+https://github.com/Mahantesh-075/AI_Slop_Analyzer; passive-security-audit)"
 
     # Base Paths
     BASE_DIR: Path = Path(__file__).resolve().parent.parent

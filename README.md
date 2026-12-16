@@ -1,6 +1,6 @@
 # AI Slop Analyzer
 
-[![CI](https://github.com/ai-slop-analyzer/ai-slop-analyzer/actions/workflows/ci.yml/badge.svg)](https://github.com/ai-slop-analyzer/ai-slop-analyzer)
+[![CI](https://github.com/Mahantesh-075/AI_Slop_Analyzer/actions/workflows/ci.yml/badge.svg)](https://github.com/Mahantesh-075/AI_Slop_Analyzer/actions/workflows/ci.yml)
 [![Python 3.12](https://img.shields.io/badge/python-3.12-blue.svg)](https://www.python.org/downloads/release/python-3120/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
@@ -94,8 +94,8 @@ Derived from real-world legal and security risks ("My vibe coded app doesn't wan
 
 1. **Clone the repository:**
    ```bash
-   git clone https://github.com/ai-slop-analyzer/ai-slop-analyzer.git
-   cd ai-slop-analyzer
+   git clone https://github.com/Mahantesh-075/AI_Slop_Analyzer.git
+   cd AI_Slop_Analyzer
    ```
 2. **Copy environment variables:**
    ```bash
@@ -180,8 +180,8 @@ You can enforce slop and risk quality thresholds in your GitHub Actions workflow
     sarif-file: 'slop-report.sarif'
 
 - name: Upload SARIF to GitHub Code Scanning
-  uses: github/codeql-action/upload-sarif@v3
-  if: always()
+  uses: github/codeql-action/upload-sarif@v4
+  if: success()
   with:
     sarif_file: 'slop-report.sarif'
 ```
